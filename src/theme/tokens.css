@@ -1,0 +1,72 @@
+/* 계절 테마 토큰. 기본값은 겨울(연보라~분홍 노을 + 베리). light-dark()로 다크 모드 지원 */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fbf6f4, #17131b);
+  --card: light-dark(#fff, #221c27);
+  --ink: light-dark(#2b2230, #f1e9ee);
+  --mute: light-dark(#7a6a74, #a8979f);
+  --line: light-dark(#f0e3e6, #352c39);
+  --sea: light-dark(#b8405a, #e8798f);
+  --sea2: light-dark(#fbe8ec, #3b2330);
+  --coral: #e8546b;
+  --band: linear-gradient(165deg, #5d4f8a 0%, #9c6fa6 50%, #e59aa8 100%);
+  --stitch: light-dark(#f3d3dc, #4b3341);
+  --ground: #fff;
+  --ground2: #f3e9f0;
+  --knit: #e8546b;
+  --knit2: #fff;
+  --moon: #fff6dc;
+  --sh: 0 6px 20px light-dark(rgba(150, 90, 110, 0.12), rgba(0, 0, 0, 0.35));
+  --danger: #d93a2f;
+  --danger-bg: light-dark(#fdeceb, #3a1a18);
+  --notice: light-dark(#fff4e5, #2e2412);
+}
+[data-season='winter'] {
+  --sea: light-dark(#b8405a, #e8798f);
+  --band: linear-gradient(165deg, #5d4f8a 0%, #9c6fa6 50%, #e59aa8 100%);
+  --ground2: #f3e9f0;
+  --stitch: light-dark(#f3d3dc, #4b3341);
+  --moon: #fff6dc;
+}
+[data-season='spring'] {
+  --bg: light-dark(#fff8fa, #1a1418);
+  --line: light-dark(#f6e2ea, #3a2a32);
+  --sea: light-dark(#c74b7c, #f08fb5);
+  --sea2: light-dark(#fde6ef, #3d2131);
+  --coral: #ff7aa2;
+  --band: linear-gradient(160deg, #b9507e 0%, #e47f9f 60%, #f3b07f 100%);
+  --ground: #c8e6a8;
+  --ground2: #a9d48a;
+  --knit: #ff9dbb;
+  --knit2: #fff;
+  --stitch: light-dark(#f8d2e0, #4b2f3d);
+  --moon: #fff3b0;
+}
+[data-season='summer'] {
+  --bg: light-dark(#f3fbfc, #0f171a);
+  --line: light-dark(#dcf0f3, #22343a);
+  --sea: light-dark(#0a7ea3, #4cc3e3);
+  --sea2: light-dark(#dcf3f9, #123241);
+  --coral: #ff7a45;
+  --band: linear-gradient(160deg, #0a6f9a 0%, #1aa6c9 55%, #56cdb9 100%);
+  --ground: #f6e3b4;
+  --ground2: #ecd193;
+  --knit: #ffd45a;
+  --knit2: #fff;
+  --stitch: light-dark(#c9ebf3, #22414b);
+  --moon: #fff3b0;
+}
+[data-season='autumn'] {
+  --bg: light-dark(#fcf7f2, #1a1511);
+  --line: light-dark(#f1e3d6, #3a2f26);
+  --sea: light-dark(#b5541f, #eb9358);
+  --sea2: light-dark(#fbe9db, #3d2a1c);
+  --coral: #e0623a;
+  --band: linear-gradient(160deg, #5c2c1d 0%, #9b4524 55%, #d0832f 100%);
+  --ground: #e2a85a;
+  --ground2: #c98a3d;
+  --knit: #e0623a;
+  --knit2: #f7d9a8;
+  --stitch: light-dark(#f1d6bf, #4a3526);
+  --moon: #ffd27a;
+}

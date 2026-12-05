@@ -1,0 +1,61 @@
+import { describe, expect, it } from 'vitest';
+import { gRoute, hav, km, legs, llStr, parseLL } from './geo';
+
+describe('parseLL', () => {
+  it('좌표 문자열', () => {
+    expect(parseLL('35.7148, 139.7967')).toEqual({ lat: 35.7148, lng: 139.7967 });
+    expect(parseLL(' -33.86,151.21 ')).toEqual({ lat: -33.86, lng: 151.21 });
+  });
+  it('구글맵 @lat,lng', () => {
+    expect(parseLL('https://www.google.com/maps/place/x/@35.6595,139.7005,17z')).toEqual({ lat: 35.6595, lng: 139.7005 });
+  });
+  it('구글맵 !3d!4d가 @보다 우선', () => {
+    expect(parseLL('https://www.google.com/maps/place/x/@35.1,139.1,17z/data=!3d35.6595!4d139.7005')).toEqual({
+      lat: 35.6595,
+      lng: 139.7005,
+    });
+  });
+  it('q= / query= 형식', () => {
+    expect(parseLL('https://maps.google.com/?q=37.5665,126.978')).toEqual({ lat: 37.5665, lng: 126.978 });
+    expect(parseLL('https://www.google.com/maps/search/?api=1&query=37.5665%2C126.978')).toEqual({ lat: 37.5665, lng: 126.978 });
+  });
+  it('범위 밖이나 엉뚱한 입력은 null', () => {
+    expect(parseLL('95.0, 10.0')).toBeNull();
+    expect(parseLL('센소지')).toBeNull();
+    expect(parseLL('')).toBeNull();
+  });
+});
+
+describe('거리와 동선', () => {
+  const a = { lat: 37.5665, lng: 126.978 };
+  const b = { lat: 35.1796, lng: 129.0756 };
+  it('서울-부산 약 325km', () => {
+    expect(hav(a, b)).toBeGreaterThan(320);
+    expect(hav(a, b)).toBeLessThan(330);
+  });
+  it('km 표기', () => {
+    expect(km(0.42)).toBe('420m');
+    expect(km(3.456)).toBe('3.5km');
+  });
+  it('legs는 위치 없는 장소를 건너뛴다', () => {
+    const r = legs([a, { lat: null, lng: null }, b, a]);
+    expect(r.legs[0]).toBeNull();
+    expect(r.legs[1]).toBeNull();
+    expect(r.legs[2]).toBeNull();
+    expect(r.legs[3]).toBeGreaterThan(300);
+    expect(r.total).toBeCloseTo(r.legs[3]!);
+  });
+  it('gRoute는 경유지를 9개로 자른다', () => {
+    expect(gRoute([a])).toBe('');
+    const pts = Array.from({ length: 13 }, (_, i) => ({ lat: 35 + i / 100, lng: 139 }));
+    const url = new URL(gRoute(pts));
+    expect(url.searchParams.get('origin')).toBe('35,139');
+    expect(url.searchParams.get('destination')).toBe('35.12,139');
+    expect(url.searchParams.get('waypoints')!.split('|')).toHaveLength(9);
+    expect(url.searchParams.get('travelmode')).toBe('transit');
+  });
+  it('llStr', () => {
+    expect(llStr({ lat: 1.23456789, lng: 2 })).toBe('1.23457, 2.00000');
+    expect(llStr({ lat: null, lng: null })).toBe('');
+  });
+});
