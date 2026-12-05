@@ -1,0 +1,15 @@
+.sheet { position: fixed; inset: 0; z-index: 1000; background: rgba(30, 15, 25, 0.5); display: flex; align-items: flex-end; justify-content: center; animation: fade 0.15s; }
+.sheet .box { background: var(--card); width: min(560px, 100%); max-height: 92vh; max-height: 92dvh; overflow: auto; border-radius: 22px 22px 0 0; padding: 18px max(4vw, 16px) calc(26px + env(safe-area-inset-bottom)); animation: up 0.2s ease-out; }
+@media (min-width: 640px) { .sheet { align-items: center; } .sheet .box { border-radius: 22px; } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes up { from { transform: translateY(24px); } }
+.box h3 { margin: 0 0 12px; font-size: 22px; }
+.box form, .form { display: grid; gap: 12px; }
+.form label { display: grid; gap: 4px; font-size: 14px; font-weight: 600; color: var(--mute); }
+.form input, .form select, .form textarea { font-size: 16px; border: 1px solid var(--line); background: var(--bg); border-radius: 12px; padding: 10px 12px; min-height: 46px; width: 100%; color: var(--ink); }
+.form textarea { min-height: 90px; resize: vertical; }
+.form .row2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.form .chk { display: flex; align-items: center; gap: 8px; color: var(--ink); min-height: 44px; }
+.form .chk input { width: 22px; min-height: 22px; accent-color: var(--sea); }
+.actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; margin-top: 4px; }
+.actions .danger { margin-right: auto; }

@@ -1,0 +1,24 @@
+.top { background: var(--band); color: #fff; padding: 22px max(5vw, 16px) 0; position: relative; overflow: hidden; }
+.top .in { max-width: 1240px; margin: auto; position: relative; z-index: 2; }
+.top .txt { padding-bottom: 64px; display: grid; gap: 12px; max-width: 34em; }
+.top h1 { font-size: clamp(34px, 6vw, 52px); line-height: 1.05; margin: 0; letter-spacing: -0.01em; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.15); }
+.top p { margin: 0; opacity: 0.92; font-size: 16px; max-width: 30em; }
+.sync { font-size: 13px; opacity: 0.8; }
+.top button, .top .btnlike { background: #fff; color: var(--sea); font-weight: 700; border-radius: 99px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); min-height: 44px; padding: 0 18px; }
+.btnlike { display: inline-flex; align-items: center; text-decoration: none; }
+.top .alt { background: rgba(255, 255, 255, 0.18); color: #fff; box-shadow: none; border: 1.5px solid rgba(255, 255, 255, 0.5); }
+@media (max-width: 600px) { .top .txt { padding-bottom: 56px; } .top p { font-size: 15px; } }
+.wrap { max-width: 1240px; margin: auto; padding: 20px max(5vw, 16px) 60px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 14px; }
+.tcard {
+  background: var(--card); border-radius: 24px; padding: 20px; text-align: left; display: grid; gap: 4px; border: 1px solid var(--line);
+  position: relative; overflow: hidden; box-shadow: var(--sh); transition: transform 0.2s; color: var(--ink); text-decoration: none;
+}
+.tcard:hover { transform: translateY(-3px); }
+.tcard .city { font-size: 30px; line-height: 1.1; color: var(--sea); padding-right: 76px; }
+.tcard .dd { position: absolute; top: 16px; right: 16px; background: var(--coral); color: #fff; font-weight: 800; font-size: 13px; padding: 3px 9px; border-radius: 99px; }
+.tcard.past .dd { background: var(--sea2); color: var(--sea); }
+.tcard .sub { color: var(--mute); font-size: 14px; }
+.tcard .stripe { display: flex; gap: 3px; margin-top: 10px; }
+.tcard .stripe i { height: 6px; flex: 1; border-radius: 3px; }
+.home-foot { display: flex; justify-content: center; margin-top: 22px; }
