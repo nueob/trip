@@ -19,3 +19,4 @@
 @media (prefers-color-scheme: dark) {
   .leaflet-tile-pane { filter: brightness(0.75) contrast(1.1) saturate(0.8); }
 }
+.leaflet-touch .leaflet-bar a { width: 44px; height: 44px; line-height: 44px; }
