@@ -11,7 +11,7 @@ interface TripState {
   saveMsg: string;
   init(): Promise<void>;
   /** 여행을 고친다. fn은 사본을 직접 바꾸면 된다. undoMsg를 주면 되돌리기 토스트를 띄운다 */
-  update(id: string, fn: (t: Trip) => void | false, undoMsg?: string): void;
+  update(id: string, fn: (t: Trip) => void | boolean, undoMsg?: string): void;
   put(t: Trip): void;
   remove(id: string): void;
 }

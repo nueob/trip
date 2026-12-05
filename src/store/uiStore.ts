@@ -24,7 +24,7 @@ interface UiState {
   day: number;
   setDay(d: number): void;
   openSheet(d: Draft): void;
-  patchDraft(data: Record<string, unknown>, extra?: Record<string, unknown>): void;
+  patchDraft(data: object, extra?: object): void;
   closeSheet(): void;
   startPick(): void;
   endPick(ll?: { lat: number; lng: number }): void;
