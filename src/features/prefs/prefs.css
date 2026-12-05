@@ -1,0 +1,26 @@
+.ptop { background: var(--band); color: #fff; padding: 12px max(4vw, 14px) 18px; display: flex; align-items: center; gap: 6px; position: relative; }
+.ptop::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -12px; height: 12px; z-index: 5;
+  background: repeating-linear-gradient(90deg, var(--knit) 0 10px, var(--knit2) 10px 12px, var(--knit) 12px 22px);
+  -webkit-mask: radial-gradient(circle at 6px 12px, transparent 5px, #000 5.5px) 0 0/12px 12px repeat-x;
+  mask: radial-gradient(circle at 6px 12px, transparent 5px, #000 5.5px) 0 0/12px 12px repeat-x;
+}
+.ptop .back { color: #fff; font-size: 26px; text-decoration: none; min-width: 44px; min-height: 44px; display: grid; place-items: center; }
+.ptop h2 { margin: 0; font-size: 24px; }
+.pwrap { max-width: 760px; margin: auto; padding: 28px max(4vw, 16px) 60px; display: grid; gap: 18px; }
+.pcard { background: var(--card); border-radius: 24px; border: 1px solid var(--line); padding: 20px; box-shadow: var(--sh); }
+.pcard h3 { margin: 0 0 4px; font-size: 21px; }
+.pcard > p { margin: 0 0 14px; color: var(--mute); font-size: 14px; }
+.sgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 128px), 1fr)); gap: 10px; }
+.sopt { display: grid; padding: 0; border-radius: 20px; overflow: hidden; background: var(--card); border: 2px solid var(--line); text-align: center; min-height: 0; position: relative; }
+.sopt .pv { background: var(--band); height: 96px; display: block; position: relative; overflow: hidden; }
+.sopt .pv .hill { height: 30px; }
+.sopt .pv .hill path:last-child { fill: var(--card); }
+.sopt b { padding: 10px 6px 2px; font-size: 16px; }
+.sopt small { padding: 0 6px 10px; color: var(--mute); font-size: 12px; }
+.sopt.on { border-color: var(--sea); box-shadow: 0 0 0 3px color-mix(in srgb, var(--sea) 30%, transparent); }
+.sopt.on::after { content: '선택됨'; position: absolute; top: 8px; left: 8px; z-index: 3; background: #fff; color: var(--sea); font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 99px; }
+.pv.split { background: linear-gradient(90deg, #e47f9f 0 25%, #1aa6c9 25% 50%, #d0832f 50% 75%, #9c6fa6 75%) !important; }
+.trow { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0; }
+.trow span { display: grid; }
+.trow small { color: var(--mute); font-size: 13px; }
