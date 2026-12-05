@@ -65,20 +65,16 @@ export const useTrips = create<TripState>((set, get) => ({
       }
       const trips: Record<string, Trip> = {};
       list.forEach((t) => (trips[t.id] = t));
-      set({ trips, ready: true, saveMsg: '이 브라우저에 저장돼요' });
+      // 첫 실행 가져오기가 끝난 뒤에 ready로 둔다 (주소로 바로 연 여행이 홈으로 튕기지 않게)
+      let added: Trip[] = [];
       try {
-        const added = await seedImport(repo, new Set(Object.keys(trips)));
-        if (added.length) {
-          set((s) => {
-            const next = { ...s.trips };
-            added.forEach((t) => (next[t.id] = t));
-            return { trips: next };
-          });
-          toast(`야놀자 여행 ${added.length}개를 가져왔어요`);
-        }
+        added = await seedImport(repo, new Set(Object.keys(trips)));
+        added.forEach((t) => (trips[t.id] = t));
       } catch {
         /* 가져오기 실패는 조용히 넘어간다 */
       }
+      set((s) => ({ trips: { ...trips, ...s.trips }, ready: true, saveMsg: s.saveMsg === '불러오는 중…' ? '이 브라우저에 저장돼요' : s.saveMsg }));
+      if (added.length) toast(`야놀자 여행 ${added.length}개를 가져왔어요`);
     })();
     return initP;
   },

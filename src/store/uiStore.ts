@@ -20,6 +20,9 @@ interface UiState {
   /** 지도에서 위치 찍는 중 (시트는 잠시 숨김) */
   picking: boolean;
   toast: ToastState | null;
+  /** 일정 탭에서 고른 일차 (-1 = 전체) */
+  day: number;
+  setDay(d: number): void;
   openSheet(d: Draft): void;
   patchDraft(data: Record<string, unknown>, extra?: Record<string, unknown>): void;
   closeSheet(): void;
@@ -35,6 +38,8 @@ export const useUi = create<UiState>((set, get) => ({
   draft: null,
   picking: false,
   toast: null,
+  day: -1,
+  setDay: (day) => set({ day }),
   openSheet: (d) => set({ draft: d, picking: false }),
   patchDraft: (data, extra) => {
     const d = get().draft;
