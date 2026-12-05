@@ -22,5 +22,7 @@
 @media (min-width: 900px) {
   .trip { grid-template-columns: 460px minmax(0, 1fr); grid-template-rows: auto auto 1fr; min-height: 100vh; }
   .thead, .tabs, .panel { grid-column: 1; }
+  .panel { padding: 16px 20px 100px; }
+  .thead { padding-left: 10px; padding-right: 20px; }
   .mapbox { grid-column: 2; grid-row: 1 / 4; position: sticky !important; top: 0; height: 100vh !important; }
 }
