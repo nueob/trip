@@ -2,6 +2,7 @@ import { useUi } from '../../../store/uiStore';
 import type { Trip } from '../../../types';
 import { BackupCard } from './BackupCard';
 import { CoverCard } from './CoverCard';
+import { ImportCard } from './ImportCard';
 import { TripForm } from './TripForm';
 
 export function SettingsTab({ trip: t }: { trip: Trip }) {
@@ -12,6 +13,7 @@ export function SettingsTab({ trip: t }: { trip: Trip }) {
       <div className="sum stitched setform">
         <TripForm trip={t} />
       </div>
+      <ImportCard trip={t} />
       <BackupCard trip={t} onDelete={() => openSheet({ kind: 'del-trip', tripId: t.id })} />
     </>
   );

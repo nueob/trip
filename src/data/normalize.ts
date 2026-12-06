@@ -40,7 +40,7 @@ function normPlace(p: Partial<Place>): Place {
   };
 }
 
-function normFlight(f: Partial<Flight>): Flight {
+export function normFlight(f: Partial<Flight>): Flight {
   return {
     id: str(f.id) || uid(),
     airline: str(f.airline),
@@ -57,7 +57,7 @@ function normFlight(f: Partial<Flight>): Flight {
   };
 }
 
-function normStay(s: Partial<Stay>): Stay {
+export function normStay(s: Partial<Stay>): Stay {
   return {
     id: str(s.id) || uid(),
     name: str(s.name),
@@ -90,7 +90,7 @@ function normExpense(e: Partial<Expense>): Expense {
 }
 
 const TKINDS: TicketKind[] = ['train', 'attraction', 'restaurant'];
-function normTicket(raw: Partial<Ticket> | null): Ticket {
+export function normTicket(raw: Partial<Ticket> | null): Ticket {
   const x: Partial<Ticket> = raw && typeof raw === 'object' ? raw : {};
   return {
     id: str(x.id) || uid(),
