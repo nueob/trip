@@ -14,6 +14,8 @@ export interface Place {
   memo: string;
   lat: number | null;
   lng: number | null;
+  /** 예약(숙소·기차·입장권·식당)에서 자동으로 넣은 장소면 그 예약 id (기차 도착은 id:to, 체크아웃은 id:out) */
+  ref?: string;
 }
 
 export interface Day {
@@ -47,6 +49,8 @@ export interface Stay {
   price: string | number;
   cur: string;
   tob: boolean;
+  /** 일정에 자동으로 넣기 */
+  inPlan: boolean;
   lat: number | null;
   lng: number | null;
 }
@@ -89,7 +93,15 @@ export interface Ticket {
   price: string | number;
   cur: string;
   tob: boolean;
+  /** 일정에 자동으로 넣기 */
+  inPlan: boolean;
   memo: string;
+  /** 장소 위치 (기차는 출발역) */
+  lat: number | null;
+  lng: number | null;
+  /** 기차 도착역 위치 */
+  lat2: number | null;
+  lng2: number | null;
 }
 
 /** 쇼핑 리스트 항목. 사진은 줄인 data URL로 여행 안에 함께 저장 */

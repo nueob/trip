@@ -1,6 +1,7 @@
 import type { FormEvent } from 'react';
 import { LocationField } from '../../../components/LocationField';
 import { linkExp } from '../../../lib/bookings';
+import { syncPlan, unplan } from '../../../lib/planSync';
 import { nn } from '../../../lib/geo';
 import { uid } from '../../../lib/id';
 import { useTrips } from '../../../store/tripStore';
@@ -30,6 +31,7 @@ export function StayForm({ draft: d, trip: t }: { draft: D; trip: Trip }) {
       price: v('price').trim(),
       cur: v('cur') || 'KRW',
       tob: s.tob !== false,
+      inPlan: s.inPlan !== false,
       lat: nn(s.lat),
       lng: nn(s.lng),
     };
@@ -42,6 +44,7 @@ export function StayForm({ draft: d, trip: t }: { draft: D; trip: Trip }) {
       if (i >= 0) x.stays[i] = it;
       else x.stays.push(it);
       linkExp(x, it, 'stay');
+      syncPlan(x, it, 'stay');
     });
     close();
   }
@@ -53,6 +56,7 @@ export function StayForm({ draft: d, trip: t }: { draft: D; trip: Trip }) {
       t.id,
       (x) => {
         x.stays = x.stays.filter((q) => q.id !== id);
+        unplan(x, id);
         x.expenses = x.expenses.filter((e) => e.ref !== id);
       },
       '예약을 지웠어요',
@@ -97,6 +101,9 @@ export function StayForm({ draft: d, trip: t }: { draft: D; trip: Trip }) {
           <input type="checkbox" checked={s.tob !== false} onChange={(e) => patch({ tob: e.target.checked })} /> 가계부 반영
         </label>
       </div>
+      <label className="chk">
+        <input type="checkbox" checked={s.inPlan !== false} onChange={(e) => patch({ inPlan: e.target.checked })} /> 일정에 체크인·체크아웃 자동으로 넣기
+      </label>
       <Actions isEdit={!!d.id} onDel={del} onClose={close} />
     </form>
   );

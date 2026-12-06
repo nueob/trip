@@ -36,6 +36,7 @@ function normPlace(p: Partial<Place>): Place {
     memo: str(p.memo),
     lat: nn(p.lat),
     lng: nn(p.lng),
+    ...(p.ref ? { ref: str(p.ref) } : {}),
   };
 }
 
@@ -67,6 +68,7 @@ function normStay(s: Partial<Stay>): Stay {
     price: s.price ?? '',
     cur: str(s.cur) || 'KRW',
     tob: s.tob !== false,
+    inPlan: s.inPlan !== false,
     lat: nn(s.lat),
     lng: nn(s.lng),
   };
@@ -106,7 +108,12 @@ function normTicket(raw: Partial<Ticket> | null): Ticket {
     price: x.price === undefined || x.price === null ? '' : (x.price as string | number),
     cur: str(x.cur) || 'KRW',
     tob: x.tob !== false,
+    inPlan: x.inPlan !== false,
     memo: str(x.memo),
+    lat: nn(x.lat),
+    lng: nn(x.lng),
+    lat2: nn(x.lat2),
+    lng2: nn(x.lng2),
   };
 }
 

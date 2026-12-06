@@ -83,6 +83,7 @@ export function sampleTrip(): Trip {
       price: '96000',
       cur: 'JPY',
       tob: true,
+      inPlan: false,
       lat: 35.6662,
       lng: 139.7583,
     },

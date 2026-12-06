@@ -49,12 +49,12 @@ describe('예약 ↔ 가계부 연동', () => {
   });
   it('금액이 비면 지출을 만들지 않는다', () => {
     const t = trip();
-    linkExp(t, { id: 's', name: 'H', checkin: '2026-05-01', checkout: '2026-05-03', addr: '', conf: '', price: '', cur: 'JPY', tob: true, lat: null, lng: null }, 'stay');
+    linkExp(t, { id: 's', name: 'H', checkin: '2026-05-01', checkout: '2026-05-03', addr: '', conf: '', price: '', cur: 'JPY', tob: true, inPlan: true, lat: null, lng: null }, 'stay');
     expect(t.expenses).toHaveLength(0);
   });
   it('stayFor와 nights', () => {
     const t = trip();
-    t.stays = [{ id: 's', name: 'H', checkin: '2026-05-01', checkout: '2026-05-03', addr: '', conf: '', price: '', cur: 'JPY', tob: true, lat: null, lng: null }];
+    t.stays = [{ id: 's', name: 'H', checkin: '2026-05-01', checkout: '2026-05-03', addr: '', conf: '', price: '', cur: 'JPY', tob: true, inPlan: true, lat: null, lng: null }];
     expect(stayFor(t, 0)?.name).toBe('H');
     expect(stayFor(t, 1)?.name).toBe('H');
     expect(stayFor(t, 2)).toBeUndefined();

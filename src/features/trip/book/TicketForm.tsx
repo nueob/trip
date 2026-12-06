@@ -1,5 +1,8 @@
 import type { FormEvent } from 'react';
+import { LocationField } from '../../../components/LocationField';
 import { linkExp, TICKET_INFO } from '../../../lib/bookings';
+import { nn } from '../../../lib/geo';
+import { syncPlan, unplan } from '../../../lib/planSync';
 import { uid } from '../../../lib/id';
 import { useTrips } from '../../../store/tripStore';
 import { toast, useUi, type Draft } from '../../../store/uiStore';
@@ -45,15 +48,23 @@ export function TicketForm({ draft: d, trip: t }: { draft: D; trip: Trip }) {
       price: v('price').trim(),
       cur: v('cur') || t.cur,
       tob: k.tob !== false,
+      inPlan: k.inPlan !== false,
       memo: v('memo').trim(),
+      lat: nn(k.lat),
+      lng: nn(k.lng),
+      lat2: train ? nn(k.lat2) : null,
+      lng2: train ? nn(k.lng2) : null,
     };
+    let added = 0;
     useTrips.getState().update(t.id, (x) => {
       const i = x.tickets.findIndex((q) => q.id === it.id);
       if (i >= 0) x.tickets[i] = it;
       else x.tickets.push(it);
       linkExp(x, it, 'ticket');
+      added = syncPlan(x, it, 'ticket');
     });
     close();
+    if (it.inPlan && !added) toast(it.date ? '여행 날짜 밖이라 일정에는 넣지 않았어요' : '날짜를 넣으면 일정에 자동으로 들어가요');
   }
 
   function del() {
@@ -63,6 +74,7 @@ export function TicketForm({ draft: d, trip: t }: { draft: D; trip: Trip }) {
       t.id,
       (x) => {
         x.tickets = x.tickets.filter((q) => q.id !== id);
+        unplan(x, id);
         x.expenses = x.expenses.filter((e) => e.ref !== id);
       },
       '예약을 지웠어요',
@@ -128,16 +140,24 @@ export function TicketForm({ draft: d, trip: t }: { draft: D; trip: Trip }) {
           <input {...bind('code')} />
         </label>
       </div>
+      {!train && (
+        <label>
+          주소
+          <input {...bind('addr')} placeholder={PH[kind].addr} />
+        </label>
+      )}
+      {train ? (
+        <>
+          <LocationField lat={k.lat} lng={k.lng} name={v('from') && /역$/.test(v('from')) ? v('from') : v('from') ? v('from') + '역' : ''} city={t.city} label="출발역 위치" />
+          <LocationField lat={k.lat2} lng={k.lng2} name={v('to') && /역$/.test(v('to')) ? v('to') : v('to') ? v('to') + '역' : ''} city={t.city} label="도착역 위치" suffix="2" />
+        </>
+      ) : (
+        <LocationField lat={k.lat} lng={k.lng} name={v('title')} addr={v('addr')} city={t.city} />
+      )}
       {train && (
         <label>
           인원
           <input inputMode="numeric" {...bind('people')} placeholder="1" />
-        </label>
-      )}
-      {!train && (
-        <label>
-          주소·위치
-          <input {...bind('addr')} placeholder={PH[kind].addr} />
         </label>
       )}
       <div className="row2">
@@ -149,6 +169,9 @@ export function TicketForm({ draft: d, trip: t }: { draft: D; trip: Trip }) {
       </div>
       <label className="chk">
         <input type="checkbox" checked={k.tob !== false} onChange={(e) => patch({ tob: e.target.checked })} /> 가계부에 금액 반영
+      </label>
+      <label className="chk">
+        <input type="checkbox" checked={k.inPlan !== false} onChange={(e) => patch({ inPlan: e.target.checked })} /> 일정에 {train ? '출발·도착' : '시간 맞춰'} 자동으로 넣기
       </label>
       <label>
         메모

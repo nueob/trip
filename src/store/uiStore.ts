@@ -21,6 +21,8 @@ interface UiState {
   draft: Draft | null;
   /** 지도에서 위치 찍는 중 (시트는 잠시 숨김) */
   picking: boolean;
+  /** 찍은 위치를 넣을 칸: '' = lat/lng, '2' = lat2/lng2 (기차 도착역) */
+  pickKey: '' | '2';
   toast: ToastState | null;
   /** 일정 탭에서 고른 일차 (-1 = 전체) */
   day: number;
@@ -28,7 +30,7 @@ interface UiState {
   openSheet(d: Draft): void;
   patchDraft(data: object, extra?: object): void;
   closeSheet(): void;
-  startPick(): void;
+  startPick(key?: '' | '2'): void;
   endPick(ll?: { lat: number; lng: number }): void;
   showToast(msg: string, undo?: () => void): void;
   hideToast(): void;
@@ -39,6 +41,7 @@ let toastTimer: ReturnType<typeof setTimeout> | undefined;
 export const useUi = create<UiState>((set, get) => ({
   draft: null,
   picking: false,
+  pickKey: '',
   toast: null,
   day: -1,
   setDay: (day) => set({ day }),
@@ -49,9 +52,10 @@ export const useUi = create<UiState>((set, get) => ({
     set({ draft: { ...d, ...(extra || {}), data: { ...d.data, ...data } } as Draft });
   },
   closeSheet: () => set({ draft: null, picking: false }),
-  startPick: () => set({ picking: true }),
+  startPick: (key = '') => set({ picking: true, pickKey: key }),
   endPick: (ll) => {
-    if (ll) get().patchDraft({ lat: +ll.lat.toFixed(6), lng: +ll.lng.toFixed(6) });
+    const k = get().pickKey;
+    if (ll) get().patchDraft({ ['lat' + k]: +ll.lat.toFixed(6), ['lng' + k]: +ll.lng.toFixed(6) });
     set({ picking: false });
   },
   showToast: (msg, undo) => {

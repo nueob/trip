@@ -8,8 +8,26 @@ import { useUi } from '../store/uiStore';
  * 위치 넣는 방법 세 가지: 좌표·구글맵 링크 붙여넣기 / 지도에서 찍기 / 이름으로 찾기(Nominatim).
  * 값은 시트의 draft(lat, lng)에 바로 들어간다.
  */
-export function LocationField({ lat, lng, name, addr, city }: { lat?: number | null; lng?: number | null; name?: string; addr?: string; city: string }) {
-  const patch = useUi((s) => s.patchDraft);
+export function LocationField({
+  lat,
+  lng,
+  name,
+  addr,
+  city,
+  suffix = '',
+  label = '위치',
+}: {
+  lat?: number | null;
+  lng?: number | null;
+  name?: string;
+  addr?: string;
+  city: string;
+  /** '2'면 lat2/lng2에 넣는다 (기차 도착역) */
+  suffix?: '' | '2';
+  label?: string;
+}) {
+  const patchRaw = useUi((s) => s.patchDraft);
+  const patch = (ll: { lat: number | null; lng: number | null }) => patchRaw({ ['lat' + suffix]: ll.lat, ['lng' + suffix]: ll.lng });
   const startPick = useUi((s) => s.startPick);
   const [text, setText] = useState(() => llStr({ lat, lng }));
   const [msg, setMsg] = useState('구글맵에서 장소 링크(긴 주소)를 복사해 붙여넣어도 돼요.');
@@ -64,14 +82,14 @@ export function LocationField({ lat, lng, name, addr, city }: { lat?: number | n
   return (
     <>
       <label>
-        위치
-        <input name="ll" value={text} onChange={(e) => onText(e.target.value)} placeholder="35.7148, 139.7967 또는 구글맵 링크" autoComplete="off" />
+        {label}
+        <input name={'ll' + suffix} value={text} onChange={(e) => onText(e.target.value)} placeholder="35.7148, 139.7967 또는 구글맵 링크" autoComplete="off" />
       </label>
       <div className="btns">
         <button type="button" className="ghost" onClick={search} disabled={busy}>
           {busy ? '찾는 중…' : '이름으로 찾기'}
         </button>
-        <button type="button" className="ghost" onClick={startPick}>
+        <button type="button" className="ghost" onClick={() => startPick(suffix)}>
           지도에서 찍기
         </button>
       </div>

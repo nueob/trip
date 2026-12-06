@@ -27,6 +27,7 @@ export function PlaceForm({ draft: d, trip: t }: { draft: PlaceDraft; trip: Trip
       memo: (p.memo || '').trim(),
       lat: nn(p.lat),
       lng: nn(p.lng),
+      ...(p.ref ? { ref: p.ref } : {}),
     };
     const day = Math.min(d.day, t.days.length - 1);
     useTrips.getState().update(t.id, (x) => {
