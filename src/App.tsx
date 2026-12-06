@@ -4,7 +4,6 @@ import { Sheet } from './components/Sheet';
 import { Toast } from './components/Toast';
 import { HomePage } from './features/home/HomePage';
 import { PrefsPage } from './features/prefs/PrefsPage';
-import { ImportPage } from './features/import/ImportPage';
 import { useTrips } from './store/tripStore';
 import { useApplySeason, useCurrentSeason } from './theme/useSeason';
 import { useApplyText } from './theme/useText';
@@ -25,7 +24,6 @@ export default function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/prefs" element={<PrefsPage />} />
-          <Route path="/import" element={<ImportPage />} />
           <Route path="/trip/:id/:tab?" element={<TripPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
