@@ -11,10 +11,10 @@ export function SeasonPicker() {
   const real = seasonOf(new Date().getMonth() + 1);
   const D: Record<SeasonPref, string> = {
     auto: '지금은 ' + SEASONS[real],
-    spring: '핑크 · 벚꽃잎',
-    summer: '바다색 · 물방울',
-    autumn: '단풍색 · 낙엽',
-    winter: '노을 하늘 · 눈',
+    spring: '핑크 · 꽃',
+    summer: '바다색',
+    autumn: '단풍색',
+    winter: '노을 하늘 · 베리',
   };
   return (
     <div className="sgrid">

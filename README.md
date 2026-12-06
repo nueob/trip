@@ -23,7 +23,7 @@ src/types.ts               Trip 타입 (nol_trips.json 구조 그대로)
 src/data/                  저장소 인터페이스(repository.ts)와 IndexedDB 구현체, 첫 실행 가져오기
 src/store/                 zustand 스토어 (여행, 화면 상태, 테마 설정)
 src/lib/                   날짜·좌표·거리·가계부·위치 검색 순수 함수 (+ 테스트)
-src/theme/                 계절 토큰(CSS 변수), 헤더 장식, 계절 입자 캔버스
+src/theme/                 계절 토큰(CSS 변수), 헤더 장식
 src/components/            시트, 토스트, 위치 입력 등 공통 컴포넌트
 src/features/              home / prefs / trip(map, plan, book, money, settings)
 ```

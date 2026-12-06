@@ -59,3 +59,12 @@ describe('거리와 동선', () => {
     expect(llStr({ lat: null, lng: null })).toBe('');
   });
 });
+
+import { nameVariants } from './geocode';
+describe('nameVariants', () => {
+  it('띄어쓰기와 지점명을 바꾼 후보를 만든다', () => {
+    expect(nameVariants('나리타 국제공항')).toEqual(['나리타 국제공항', '나리타국제공항']);
+    expect(nameVariants('흑본오겹 함덕 점')).toEqual(['흑본오겹 함덕 점', '흑본오겹함덕점', '흑본오겹']);
+    expect(nameVariants('센소지')).toEqual(['센소지']);
+  });
+});

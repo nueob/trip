@@ -1,5 +1,0 @@
-import './Switch.css';
-
-export function Switch({ checked, onChange, label }: { checked: boolean; onChange: () => void; label: string }) {
-  return <button type="button" className="sw" role="switch" aria-checked={checked} aria-label={label} onClick={onChange} />;
-}

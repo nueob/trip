@@ -20,21 +20,13 @@ const VALID: SeasonPref[] = ['auto', 'spring', 'summer', 'autumn', 'winter'];
 
 interface PrefsState {
   season: SeasonPref;
-  fx: boolean;
   setSeason(s: SeasonPref): void;
-  toggleFx(): void;
 }
 
-export const usePrefs = create<PrefsState>((set, get) => ({
+export const usePrefs = create<PrefsState>((set) => ({
   season: (VALID as string[]).includes(read('tp.season') || '') ? (read('tp.season') as SeasonPref) : 'auto',
-  fx: read('tp.fx') !== 'off',
   setSeason(season) {
     write('tp.season', season);
     set({ season });
-  },
-  toggleFx() {
-    const fx = !get().fx;
-    write('tp.fx', fx ? 'on' : 'off');
-    set({ fx });
   },
 }));
