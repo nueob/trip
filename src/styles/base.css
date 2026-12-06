@@ -8,7 +8,8 @@
   font-display: swap;
 }
 * { box-sizing: border-box; min-width: 0; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; overflow-x: hidden; overscroll-behavior-x: none; }
+/* iOS는 body의 clip만으로는 옆으로 밀리는 걸 못 막아서 html(=화면)에도 건다. html에만 걸어야 sticky가 안 깨진다 */
 /* 글씨 설정 (설정 > 글씨). --fs는 요소마다 쓰는 배율: 본문은 --fs-body, 제목류는 --fs-head */
 :root { --fs-body: 1; --fs-head: 1; --fs: var(--fs-body); --font-head: 'TimesNewJames', Jua, 'Pretendard Variable', sans-serif; }
 body {
