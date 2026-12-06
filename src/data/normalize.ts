@@ -37,6 +37,7 @@ export function normPlace(p: Partial<Place>): Place {
     lat: nn(p.lat),
     lng: nn(p.lng),
     ...(p.ref ? { ref: str(p.ref) } : {}),
+    ...(p.cash ? { cash: true } : {}),
   };
 }
 
@@ -130,6 +131,7 @@ export function normShop(raw: Partial<ShopItem> | null): ShopItem {
     memo: str(x.memo),
     photos: arr<unknown>(x.photos).filter((u): u is string => typeof u === 'string' && u.startsWith('data:image/')).slice(0, SHOP_MAX_PHOTOS),
     done: !!x.done,
+    ...(x.cash ? { cash: true } : {}),
   };
 }
 

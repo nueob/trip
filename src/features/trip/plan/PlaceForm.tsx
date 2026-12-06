@@ -28,6 +28,7 @@ export function PlaceForm({ draft: d, trip: t }: { draft: PlaceDraft; trip: Trip
       lat: nn(p.lat),
       lng: nn(p.lng),
       ...(p.ref ? { ref: p.ref } : {}),
+      ...(p.cash ? { cash: true } : {}),
     };
     const day = Math.min(d.day, t.days.length - 1);
     useTrips.getState().update(t.id, (x) => {
@@ -95,6 +96,9 @@ export function PlaceForm({ draft: d, trip: t }: { draft: PlaceDraft; trip: Trip
             </option>
           ))}
         </select>
+      </label>
+      <label className="chk">
+        <input type="checkbox" checked={!!p.cash} onChange={(e) => patch({ cash: e.target.checked })} /> 현금이 필요한 곳
       </label>
       <LocationField lat={p.lat} lng={p.lng} name={p.name} city={t.city} />
       <label>

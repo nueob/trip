@@ -72,7 +72,10 @@ export function ShopTab({ trip: t }: { trip: Trip }) {
                 {s.photos.length > 1 && <small>+{s.photos.length - 1}</small>}
               </span>
               <span className="sh-txt">
-                <b>{s.name || '이름 없음'}</b>
+                <b>
+                  {s.name || '이름 없음'}
+                  {s.cash && <span className="reftag cashtag">💵 현금</span>}
+                </b>
                 {s.store && <span className="sh-store">{s.store}</span>}
                 {s.price > 0 && (
                   <span className="sh-price">

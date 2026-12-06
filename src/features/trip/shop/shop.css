@@ -35,3 +35,5 @@
 .sf-add small { color: var(--mute); font-weight: 600; font-size: 12px; }
 .form label.sf-done { display: flex; flex-direction: row; align-items: center; gap: 8px; align-self: end; min-height: 48px; font-weight: 700; color: var(--ink); cursor: pointer; }
 .sf-done input { width: 22px; height: 22px; accent-color: var(--sea); }
+.reftag { margin-left: 6px; font-size: calc(11px * var(--fs)); font-weight: 800; color: var(--sea); background: var(--sea2); padding: 1px 7px; border-radius: 99px; vertical-align: 1px; }
+.cashtag { color: #2f7a3a; background: #e3f4e5; }

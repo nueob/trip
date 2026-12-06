@@ -54,6 +54,7 @@ export function ShopForm({ draft: d, trip: t }: { draft: D; trip: Trip }) {
       memo: v('memo').trim(),
       photos,
       done: !!e.done,
+      ...(e.cash ? { cash: true } : {}),
     };
     useTrips.getState().update(t.id, (x) => {
       const i = x.shopping.findIndex((q) => q.id === it.id);
@@ -134,6 +135,9 @@ export function ShopForm({ draft: d, trip: t }: { draft: D; trip: Trip }) {
         </label>
       </div>
       {cur !== 'KRW' && Number.isFinite(price) && price > 0 && t.rate > 0 && <p className="hint">≈ {won(krw(t, { cur, amount: price * qty }))}</p>}
+      <label className="chk">
+        <input type="checkbox" checked={!!e.cash} onChange={(ev) => patch({ cash: ev.target.checked })} /> 현금으로 사야 해요
+      </label>
       <label>
         메모
         <textarea {...bind('memo')} rows={2} placeholder="부탁받은 것, 색상·사이즈 등" />

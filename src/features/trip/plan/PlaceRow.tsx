@@ -17,6 +17,7 @@ export function PlaceRowView({ p, no }: { p: Place; no: number }) {
           {p.time ? p.time + ' · ' : ''}
           {CATS[p.cat] || '기타'}
           {p.ref && <span className="reftag">예약</span>}
+          {p.cash && <span className="reftag cashtag">💵 현금 필요</span>}
           {!hasLL(p) && (
             <>
               {' · '}
