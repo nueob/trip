@@ -1,0 +1,37 @@
+.shopsum { display: grid; gap: 10px; }
+.ss-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.ss-n { --fs: var(--fs-head); font-family: var(--font-head); font-weight: 400; font-size: calc(30px * var(--fs)); color: var(--sea); }
+.ss-n small { font: 600 calc(14px * var(--fs-body)) 'Pretendard Variable', sans-serif; color: var(--mute); }
+.ss-won { font-weight: 700; font-size: calc(14px * var(--fs)); }
+.ss-won em { font-style: normal; color: var(--mute); font-weight: 600; }
+.ss-bar { height: 8px; border-radius: 99px; background: var(--sea2); overflow: hidden; }
+.ss-bar i { display: block; height: 100%; border-radius: 99px; background: var(--sea); transition: width 0.3s; }
+.shopseg button { font-family: inherit; font-size: calc(14px * var(--fs)); font-weight: 700; }
+.shopempty { display: grid; gap: 4px; text-align: center; color: var(--mute); }
+.shopempty b { color: var(--ink); }
+
+.shoplist { list-style: none; margin: 0 0 90px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 10px; }
+.shopitem { display: flex; align-items: center; gap: 4px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 8px 10px 8px 6px; box-shadow: var(--sh); }
+.chk { flex: none; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; color: transparent; }
+.chk svg { width: 26px; height: 26px; padding: 4px; border-radius: 50%; border: 2px solid var(--stitch); box-sizing: border-box; }
+.shopitem.done .chk svg { background: var(--sea); border-color: var(--sea); color: #fff; }
+.sh-main { flex: 1; display: flex; align-items: center; gap: 12px; text-align: left; padding: 0; min-height: 72px; }
+.sh-ph { flex: none; width: 64px; height: 64px; border-radius: 14px; overflow: hidden; display: grid; place-items: center; background: var(--sea2); color: var(--sea); position: relative; }
+.sh-ph img { width: 100%; height: 100%; object-fit: cover; }
+.sh-ph small { position: absolute; right: 4px; bottom: 4px; background: rgba(15, 30, 55, 0.7); color: #fff; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 99px; }
+.sh-txt { display: grid; gap: 1px; min-width: 0; }
+.sh-txt b { font-size: calc(16px * var(--fs)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sh-store, .sh-memo { color: var(--mute); font-size: calc(13px * var(--fs)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sh-price { font-weight: 700; font-size: calc(13px * var(--fs)); color: var(--sea); }
+.sh-price em { font-style: normal; color: var(--mute); font-weight: 600; }
+.shopitem.done .sh-txt b { text-decoration: line-through; color: var(--mute); }
+.shopitem.done .sh-ph { opacity: 0.55; }
+
+.sf-photos { display: flex; gap: 8px; flex-wrap: wrap; }
+.sf-ph { position: relative; width: 88px; height: 88px; border-radius: 14px; overflow: hidden; background: var(--sea2); }
+.sf-ph img { width: 100%; height: 100%; object-fit: cover; }
+.sf-ph button { position: absolute; top: 0; right: 0; min-height: 0; width: 32px; height: 32px; padding: 0; border-radius: 0 0 0 12px; background: rgba(15, 30, 55, 0.65); color: #fff; font-size: 18px; }
+.sf-add { width: 88px; height: 88px; border-radius: 14px; border: 2px dashed var(--stitch); display: grid; place-content: center; text-align: center; color: var(--sea); font-weight: 700; cursor: pointer; }
+.sf-add small { color: var(--mute); font-weight: 600; font-size: 12px; }
+.form label.sf-done { display: flex; flex-direction: row; align-items: center; gap: 8px; align-self: end; min-height: 48px; font-weight: 700; color: var(--ink); cursor: pointer; }
+.sf-done input { width: 22px; height: 22px; accent-color: var(--sea); }

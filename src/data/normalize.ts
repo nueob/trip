@@ -1,4 +1,4 @@
-import type { Day, Expense, Flight, Place, Stay, Trip } from '../types';
+import type { Day, Expense, Flight, Place, ShopItem, Stay, Trip } from '../types';
 import { CATS, ECATS } from '../constants';
 import { nDays } from '../lib/date';
 import { nn } from '../lib/geo';
@@ -21,6 +21,7 @@ export function blank(): Trip {
     flights: [],
     stays: [],
     expenses: [],
+    shopping: [],
     updated: Date.now(),
   };
 }
@@ -85,6 +86,22 @@ function normExpense(e: Partial<Expense>): Expense {
   return out;
 }
 
+export const SHOP_MAX_PHOTOS = 4;
+function normShop(raw: Partial<ShopItem> | null): ShopItem {
+  const x: Partial<ShopItem> = raw && typeof raw === 'object' ? raw : {};
+  return {
+    id: str(x.id) || uid(),
+    name: str(x.name),
+    store: str(x.store),
+    price: Math.max(0, +(x.price as number) || 0),
+    cur: str(x.cur) || 'KRW',
+    qty: Math.max(1, Math.floor(+(x.qty as number) || 1)),
+    memo: str(x.memo),
+    photos: arr<unknown>(x.photos).filter((u): u is string => typeof u === 'string' && u.startsWith('data:image/')).slice(0, SHOP_MAX_PHOTOS),
+    done: !!x.done,
+  };
+}
+
 const arr = <T,>(v: unknown): T[] => (Array.isArray(v) ? (v as T[]) : []);
 
 /**
@@ -108,6 +125,7 @@ export function norm(input: unknown): Trip {
     flights: arr<Partial<Flight>>(t.flights).map(normFlight),
     stays: arr<Partial<Stay>>(t.stays).map(normStay),
     expenses: arr<Partial<Expense>>(t.expenses).map(normExpense),
+    shopping: arr<Partial<ShopItem>>(t.shopping).map(normShop),
     updated: +(t.updated as number) || Date.now(),
   };
   if (typeof t.cover === 'string' && t.cover.startsWith('data:image/')) out.cover = t.cover;

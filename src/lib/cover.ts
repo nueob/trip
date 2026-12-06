@@ -37,3 +37,18 @@ export async function shrinkPhoto(file: File, size = 480): Promise<string> {
   bm.close();
   return c.toDataURL('image/jpeg', 0.82);
 }
+
+/** 사진을 자르지 않고 긴 변 max px 이하 JPEG data URL로 줄인다 (쇼핑 사진용) */
+export async function fitPhoto(file: File, max = 900): Promise<string> {
+  if (!file.type.startsWith('image/')) throw new Error('사진 파일만 올릴 수 있어요');
+  const bm = await createImageBitmap(file);
+  const k = Math.min(1, max / Math.max(bm.width, bm.height));
+  const c = document.createElement('canvas');
+  c.width = Math.round(bm.width * k);
+  c.height = Math.round(bm.height * k);
+  const g = c.getContext('2d');
+  if (!g) throw new Error('사진을 읽지 못했어요');
+  g.drawImage(bm, 0, 0, c.width, c.height);
+  bm.close();
+  return c.toDataURL('image/jpeg', 0.8);
+}

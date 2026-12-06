@@ -4,6 +4,7 @@ import { PlaceForm } from '../features/trip/plan/PlaceForm';
 import { FlightForm } from '../features/trip/book/FlightForm';
 import { StayForm } from '../features/trip/book/StayForm';
 import { ExpenseForm } from '../features/trip/money/ExpenseForm';
+import { ShopForm } from '../features/trip/shop/ShopForm';
 
 /** 여행 안의 폼(장소·항공·숙소·지출) */
 export function SheetForms() {
@@ -19,6 +20,8 @@ export function SheetForms() {
       return <StayForm draft={d} trip={trip} />;
     case 'exp':
       return <ExpenseForm draft={d} trip={trip} />;
+    case 'shop':
+      return <ShopForm draft={d} trip={trip} />;
     default:
       return null;
   }

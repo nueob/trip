@@ -64,6 +64,21 @@ export interface Expense {
   memo: string;
 }
 
+/** 쇼핑 리스트 항목. 사진은 줄인 data URL로 여행 안에 함께 저장 */
+export interface ShopItem {
+  id: string;
+  name: string;
+  /** 어디서 살지 (가게, 동네) */
+  store: string;
+  /** 0이면 가격 미정 */
+  price: number;
+  cur: string;
+  qty: number;
+  memo: string;
+  photos: string[];
+  done: boolean;
+}
+
 export interface Trip {
   id: string;
   title: string;
@@ -79,6 +94,7 @@ export interface Trip {
   flights: Flight[];
   stays: Stay[];
   expenses: Expense[];
+  shopping: ShopItem[];
   /** 사용자가 올린 대표 사진(작게 줄인 data URL). 없으면 도시 기본 사진 */
   cover?: string;
   updated: number;

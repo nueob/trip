@@ -1,11 +1,12 @@
 import { create } from 'zustand';
-import type { Expense, Flight, Place, Stay } from '../types';
+import type { Expense, Flight, Place, ShopItem, Stay } from '../types';
 
 export type Draft =
   | { kind: 'place'; tripId: string; id?: string; day: number; from?: number; data: Partial<Place> }
   | { kind: 'flight'; tripId: string; id?: string; data: Partial<Flight> }
   | { kind: 'stay'; tripId: string; id?: string; data: Partial<Stay> }
   | { kind: 'exp'; tripId: string; id?: string; data: Partial<Expense> }
+  | { kind: 'shop'; tripId: string; id?: string; data: Partial<ShopItem> }
   | { kind: 'trip-new' }
   | { kind: 'del-trip'; tripId: string };
 

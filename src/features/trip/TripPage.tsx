@@ -8,10 +8,11 @@ import { TripMap } from './map/TripMap';
 import { PlanTab } from './plan/PlanTab';
 import { BookTab } from './book/BookTab';
 import { MoneyTab } from './money/MoneyTab';
+import { ShopTab } from './shop/ShopTab';
 import { SettingsTab } from './settings/SettingsTab';
 import './trip.css';
 
-const TABS: TabKey[] = ['plan', 'book', 'money', 'set'];
+const TABS: TabKey[] = ['plan', 'book', 'shop', 'money', 'set'];
 
 export function TripPage() {
   const { id = '', tab: rawTab } = useParams();
@@ -40,6 +41,7 @@ export function TripPage() {
       <div className="panel" role="tabpanel">
         {tab === 'plan' && <PlanTab trip={trip} />}
         {tab === 'book' && <BookTab trip={trip} />}
+        {tab === 'shop' && <ShopTab trip={trip} />}
         {tab === 'money' && <MoneyTab trip={trip} />}
         {tab === 'set' && <SettingsTab trip={trip} />}
       </div>
