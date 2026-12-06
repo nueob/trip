@@ -4,7 +4,7 @@ import { dayColor } from '../../../constants';
 import { Heart } from '../../../components/Heart';
 import { stayFor } from '../../../lib/bookings';
 import { dateOf, fmtD } from '../../../lib/date';
-import { gRoute, km, legs } from '../../../lib/geo';
+import { gLeg, gRoutes, km, legs } from '../../../lib/geo';
 import { useUi } from '../../../store/uiStore';
 import type { Place, Trip } from '../../../types';
 import { PlaceRow } from './PlaceRow';
@@ -13,7 +13,7 @@ export function DaySection({ trip: t, i, items, containerId }: { trip: Trip; i: 
   const c = dayColor(i);
   const { legs: lg, total } = legs(items);
   const st = stayFor(t, i);
-  const route = gRoute(items);
+  const routes = gRoutes(items);
   const openSheet = useUi((s) => s.openSheet);
   const { setNodeRef, isOver } = useDroppable({ id: containerId });
 
@@ -33,18 +33,18 @@ export function DaySection({ trip: t, i, items, containerId }: { trip: Trip; i: 
       <div ref={setNodeRef} className={'items' + (isOver && !items.length ? ' over' : '')}>
         <SortableContext id={containerId} items={items.map((p) => p.id)} strategy={verticalListSortingStrategy}>
           {items.map((p, k) => (
-            <PlaceRow key={p.id} tripId={t.id} p={p} d={i} k={k} leg={lg[k]} last={i === t.days.length - 1 && k === items.length - 1} first={i === 0 && k === 0} />
+            <PlaceRow key={p.id} tripId={t.id} p={p} d={i} k={k} leg={lg[k]} legHref={k > 0 ? gLeg(items[k - 1], p) : ''} last={i === t.days.length - 1 && k === items.length - 1} first={i === 0 && k === 0} />
           ))}
         </SortableContext>
         {!items.length && <p className="nothing">아직 장소가 없어요</p>}
       </div>
       <div className="dfoot">
         <button onClick={() => openSheet({ kind: 'place', tripId: t.id, day: i, data: { cat: 'sight' } })}>+ 장소 추가</button>
-        {route && (
-          <a href={route} target="_blank" rel="noopener noreferrer">
-            구글맵 동선
+        {routes.map((u, n) => (
+          <a key={n} className="gmap" href={u} target="_blank" rel="noopener noreferrer">
+            {routes.length > 1 ? `구글맵 동선 ${n + 1}/${routes.length}` : '구글맵으로 동선 보기'}
           </a>
-        )}
+        ))}
       </div>
     </section>
   );

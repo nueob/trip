@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { gRoute, hav, km, legs, llStr, parseLL } from './geo';
+import { gLeg, gRoutes, hav, km, legs, llStr, parseLL } from './geo';
 
 describe('parseLL', () => {
   it('좌표 문자열', () => {
@@ -45,14 +45,25 @@ describe('거리와 동선', () => {
     expect(r.legs[3]).toBeGreaterThan(300);
     expect(r.total).toBeCloseTo(r.legs[3]!);
   });
-  it('gRoute는 경유지를 9개로 자른다', () => {
-    expect(gRoute([a])).toBe('');
+  it('gRoutes는 10곳씩 나누고 묶음끼리 이어진다', () => {
+    expect(gRoutes([a])).toEqual([]);
     const pts = Array.from({ length: 13 }, (_, i) => ({ lat: 35 + i / 100, lng: 139 }));
-    const url = new URL(gRoute(pts));
-    expect(url.searchParams.get('origin')).toBe('35,139');
-    expect(url.searchParams.get('destination')).toBe('35.12,139');
-    expect(url.searchParams.get('waypoints')!.split('|')).toHaveLength(9);
-    expect(url.searchParams.get('travelmode')).toBe('transit');
+    const r = gRoutes([...pts.slice(0, 5), { lat: null, lng: null }, ...pts.slice(5)]);
+    expect(r).toHaveLength(2);
+    const stops = r.map((u) => new URL(u).pathname.replace('/maps/dir/', '').split('/'));
+    expect(stops[0]).toHaveLength(10);
+    expect(stops[0][0]).toBe('35,139');
+    expect(stops[1][0]).toBe(stops[0][9]); // 이어지게
+    expect(stops[1].at(-1)).toBe('35.12,139');
+    expect(new URL(r[0]).searchParams.get('hl')).toBe('ko');
+    expect(gRoutes(pts.slice(0, 10))).toHaveLength(1);
+  });
+  it('gLeg는 대중교통 구간 길찾기', () => {
+    const u = new URL(gLeg({ lat: 35.1, lng: 139.2 }, { lat: 35.3, lng: 139.4 }));
+    expect(u.searchParams.get('origin')).toBe('35.1,139.2');
+    expect(u.searchParams.get('destination')).toBe('35.3,139.4');
+    expect(u.searchParams.get('travelmode')).toBe('transit');
+    expect(gLeg({ lat: null, lng: null }, { lat: 1, lng: 1 })).toBe('');
   });
   it('llStr', () => {
     expect(llStr({ lat: 1.23456789, lng: 2 })).toBe('1.23457, 2.00000');

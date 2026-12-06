@@ -33,3 +33,7 @@
 .leg { margin-left: 13px; border-left: 2px dotted var(--line); padding: 2px 0 2px 22px; font-size: calc(12px * var(--fs)); color: var(--mute); }
 .dfoot { display: flex; gap: 8px; flex-wrap: wrap; }
 .dfoot a, .dfoot button { font-size: calc(14px * var(--fs)); font-weight: 700; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 99px; background: var(--sea2); color: var(--sea); text-decoration: none; }
+.leg { display: flex; align-items: center; gap: 8px; }
+.leg a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 10px; border-radius: 99px; color: var(--sea); font-weight: 700; text-decoration: none; }
+.leg a:hover { background: var(--sea2); }
+.dfoot a.gmap::before { content: ''; width: 16px; height: 16px; margin-right: 6px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5Z'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5Z'/%3E%3C/svg%3E") center/contain no-repeat; }

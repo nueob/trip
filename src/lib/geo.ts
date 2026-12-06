@@ -35,19 +35,28 @@ export function parseLL(input: string | null | undefined): LatLng | null {
 export const llStr = (p: { lat?: number | null; lng?: number | null }) =>
   hasLL(p) ? `${p.lat.toFixed(5)}, ${p.lng.toFixed(5)}` : '';
 
-/** 일차 동선 구글맵 길찾기 링크 (경유지 최대 9개) */
-export function gRoute(items: { lat: number | null; lng: number | null }[]): string {
-  const p = items.filter(hasLL).map((x) => `${x.lat},${x.lng}`);
-  if (p.length < 2) return '';
-  const w = p.slice(1, -1).slice(0, 9).join('|');
-  return (
-    'https://www.google.com/maps/dir/?api=1&origin=' +
-    p[0] +
-    '&destination=' +
-    p[p.length - 1] +
-    (w ? '&waypoints=' + encodeURIComponent(w) : '') +
-    '&travelmode=transit'
-  );
+type LL = { lat: number | null; lng: number | null };
+const G_DIR = 'https://www.google.com/maps/dir/';
+const llq = (p: { lat: number; lng: number }) => `${+p.lat.toFixed(6)},${+p.lng.toFixed(6)}`;
+
+/** 구글맵이 한 번에 받는 장소 수 (출발 + 경유 8 + 도착) */
+export const G_MAX_STOPS = 10;
+
+/**
+ * 일차 동선 전체를 구글맵에서 순서대로 잇는 링크. 장소가 10곳을 넘으면 묶음으로 나누고,
+ * 앞 묶음의 마지막 장소가 다음 묶음의 출발지가 되게 해서 끊기지 않고 이어 볼 수 있다. 지도 글자는 한국어(hl=ko)
+ */
+export function gRoutes(items: LL[]): string[] {
+  const p = items.filter(hasLL).map(llq);
+  const out: string[] = [];
+  for (let s = 0; s < p.length - 1; s += G_MAX_STOPS - 1) out.push(G_DIR + p.slice(s, s + G_MAX_STOPS).join('/') + '?hl=ko');
+  return out;
+}
+
+/** 두 장소 사이 대중교통 길찾기 (구글맵은 경유지가 있으면 대중교통을 못 써서 구간별로 따로) */
+export function gLeg(a: LL, b: LL): string {
+  if (!hasLL(a) || !hasLL(b)) return '';
+  return `${G_DIR}?api=1&origin=${llq(a)}&destination=${llq(b)}&travelmode=transit&hl=ko`;
 }
 
 /** 장소 사이 직선거리 배열 (앞 장소와 둘 다 위치가 있을 때만)과 합계 */

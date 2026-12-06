@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useState } from 'react';
+import { Fragment, useCallback, useEffect, useMemo, useState } from 'react';
 import L from 'leaflet';
 import { MapContainer, Marker, Polyline, TileLayer, Tooltip, useMap, useMapEvents } from 'react-leaflet';
 import type { LatLngTuple } from 'leaflet';
@@ -6,6 +6,7 @@ import { dayColor } from '../../../constants';
 import { hasLL } from '../../../lib/geo';
 import { useUi } from '../../../store/uiStore';
 import type { Trip } from '../../../types';
+import { KoBaseMap } from './KoBaseMap';
 import { pinIcon } from './pinIcon';
 import { PickBar } from './PickBar';
 import './map.css';
@@ -14,6 +15,9 @@ export function TripMap({ trip: t }: { trip: Trip }) {
   const day = useUi((s) => s.day);
   const picking = useUi((s) => s.picking);
   const [tileFail, setTileFail] = useState(false);
+  // 한국어 벡터 지도가 안 되면 OSM 래스터(현지어 지명)로
+  const [glFail, setGlFail] = useState(false);
+  const onGlFail = useCallback(() => setGlFail(true), []);
   const idx = day < 0 ? t.days.map((_, i) => i) : [day];
 
   const pts = useMemo(() => {
@@ -33,12 +37,16 @@ export function TripMap({ trip: t }: { trip: Trip }) {
         zoomControl={false}
         attributionControl
       >
-        <TileLayer
-          url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-          maxZoom={19}
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-          eventHandlers={{ tileerror: () => setTileFail(true) }}
-        />
+        {glFail ? (
+          <TileLayer
+            url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+            maxZoom={19}
+            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+            eventHandlers={{ tileerror: () => setTileFail(true) }}
+          />
+        ) : (
+          <KoBaseMap onFail={onGlFail} />
+        )}
         <ZoomRight />
         {idx.map((i) => {
           const items = t.days[i]?.items || [];
@@ -69,7 +77,7 @@ export function TripMap({ trip: t }: { trip: Trip }) {
         <AutoResize />
       </MapContainer>
       {tileFail && (
-        <div className="mapnote">배경 지도를 불러오지 못해 핀과 동선만 보여요. 각 일차의 ‘구글맵 동선’으로 실제 지도를 열 수 있어요.</div>
+        <div className="mapnote">배경 지도를 불러오지 못해 핀과 동선만 보여요. 각 일차의 ‘구글맵으로 동선 보기’로 실제 지도를 열 수 있어요.</div>
       )}
       {!pts.length && (
         <div className="mapempty">

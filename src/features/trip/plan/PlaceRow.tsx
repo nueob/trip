@@ -29,14 +29,41 @@ export function PlaceRowView({ p, no }: { p: Place; no: number }) {
   );
 }
 
-export function PlaceRow({ tripId, p, d, k, leg, first, last }: { tripId: string; p: Place; d: number; k: number; leg: number | null; first: boolean; last: boolean }) {
+export function PlaceRow({
+  tripId,
+  p,
+  d,
+  k,
+  leg,
+  legHref = '',
+  first,
+  last,
+}: {
+  tripId: string;
+  p: Place;
+  d: number;
+  k: number;
+  leg: number | null;
+  legHref?: string;
+  first: boolean;
+  last: boolean;
+}) {
   const openSheet = useUi((s) => s.openSheet);
   const { attributes, listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging } = useSortable({ id: p.id });
   const move = (dir: -1 | 1) => useTrips.getState().update(tripId, (x) => moveStep(x.days, d, k, dir));
 
   return (
     <div ref={setNodeRef} style={{ transform: CSS.Translate.toString(transform), transition }} className={isDragging ? 'dragging' : undefined}>
-      {leg !== null && <div className="leg">직선 {km(leg)}</div>}
+      {leg !== null && (
+        <div className="leg">
+          직선 {km(leg)}
+          {legHref && (
+            <a href={legHref} target="_blank" rel="noopener noreferrer" aria-label={`${p.name}까지 대중교통 길찾기 (구글맵)`}>
+              길찾기 ›
+            </a>
+          )}
+        </div>
+      )}
       <div className="item">
         <span className="no">{k + 1}</span>
         <button className="it-main" onClick={() => openSheet({ kind: 'place', tripId, id: p.id, day: d, from: d, data: { ...p } })}>
