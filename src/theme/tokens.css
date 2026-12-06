@@ -1,32 +1,35 @@
 /* 계절 테마 토큰. 기본값은 겨울(연보라~분홍 노을 + 베리). light-dark()로 다크 모드 지원 */
 :root {
   color-scheme: light dark;
-  --bg: light-dark(#fbf6f4, #17131b);
-  --card: light-dark(#fff, #221c27);
-  --ink: light-dark(#2b2230, #f1e9ee);
-  --mute: light-dark(#7a6a74, #a8979f);
-  --line: light-dark(#f0e3e6, #352c39);
-  --sea: light-dark(#b8405a, #e8798f);
-  --sea2: light-dark(#fbe8ec, #3b2330);
-  --coral: #e8546b;
-  --band: linear-gradient(165deg, #5d4f8a 0%, #9c6fa6 50%, #e59aa8 100%);
-  --stitch: light-dark(#f3d3dc, #4b3341);
+  --bg: light-dark(#f2f6fa, #0e141d);
+  --card: light-dark(#fff, #18212d);
+  --ink: light-dark(#1f2a3a, #e8eef6);
+  --mute: light-dark(#66758a, #93a1b4);
+  --line: light-dark(#e1e9f2, #263243);
+  --sea: light-dark(#2d5b8c, #8ab8e6);
+  --sea2: light-dark(#e3edf8, #1b2b40);
+  --coral: #e0607a;
+  --band: linear-gradient(170deg, #17284a 0%, #2c5287 48%, #7fa8d6 88%, #b9d3ec 100%);
+  --stitch: light-dark(#d3e1f0, #2c3b50);
   --ground: #fff;
-  --ground2: #f3e9f0;
-  --knit: #e8546b;
+  --ground2: #e7eff8;
+  --knit: #cfe0f2;
   --knit2: #fff;
-  --moon: #fff6dc;
-  --sh: 0 6px 20px light-dark(rgba(150, 90, 110, 0.12), rgba(0, 0, 0, 0.35));
+  --moon: #f4f8ff;
+  --heart: #d6e6f8;
+  --sh: 0 6px 22px light-dark(rgba(40, 80, 130, 0.12), rgba(0, 0, 0, 0.4));
   --danger: #d93a2f;
   --danger-bg: light-dark(#fdeceb, #3a1a18);
   --notice: light-dark(#fff4e5, #2e2412);
 }
+/* 겨울: 남색 밤하늘 → 얼음빛 하늘, 눈 쌓인 바탕 */
 [data-season='winter'] {
-  --sea: light-dark(#b8405a, #e8798f);
-  --band: linear-gradient(165deg, #5d4f8a 0%, #9c6fa6 50%, #e59aa8 100%);
-  --ground2: #f3e9f0;
-  --stitch: light-dark(#f3d3dc, #4b3341);
-  --moon: #fff6dc;
+  --heart: #d6e6f8;
+  --sea: light-dark(#2d5b8c, #8ab8e6);
+  --band: linear-gradient(170deg, #17284a 0%, #2c5287 48%, #7fa8d6 88%, #b9d3ec 100%);
+  --ground2: #e7eff8;
+  --stitch: light-dark(#d3e1f0, #2c3b50);
+  --moon: #f4f8ff;
 }
 [data-season='spring'] {
   --bg: light-dark(#fff8fa, #1a1418);

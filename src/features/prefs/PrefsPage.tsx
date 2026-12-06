@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import { useTrips } from '../../store/tripStore';
+import { COVERS } from '../../lib/cover';
 import { RestoreBackup } from './RestoreBackup';
 import { SeasonPicker } from './SeasonPicker';
 import './prefs.css';
@@ -24,6 +25,15 @@ export function PrefsPage() {
         <div className="pcard stitched">
           <h3>저장</h3>
           <p style={{ margin: 0 }}>{saveMsg} · 브라우저 데이터를 지우면 여행도 사라지니, 중요한 여행은 여행 설정 탭에서 JSON으로 백업해 두세요.</p>
+        </div>
+        <div className="pcard stitched">
+          <h3>도시 기본 사진 출처</h3>
+          <p>위키미디어 공용(Wikimedia Commons)의 자유 이용 사진을 잘라 썼어요. 여행 설정 탭에서 내 사진으로 바꿀 수 있어요.</p>
+          <ul className="credits">
+            {COVERS.map((c) => (
+              <li key={c.key}>{c.credit}</li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

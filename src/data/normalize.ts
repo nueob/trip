@@ -110,6 +110,7 @@ export function norm(input: unknown): Trip {
     expenses: arr<Partial<Expense>>(t.expenses).map(normExpense),
     updated: +(t.updated as number) || Date.now(),
   };
+  if (typeof t.cover === 'string' && t.cover.startsWith('data:image/')) out.cover = t.cover;
   if (out.start && !out.end) out.end = out.start;
   const n = nDays(out);
   while (out.days.length < n) out.days.push({ items: [] });

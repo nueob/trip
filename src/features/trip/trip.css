@@ -28,3 +28,9 @@
 }
 .setform .form h3 { margin: 0 0 4px; }
 .codebox { width: 100%; margin-top: 10px; min-height: 120px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); padding: 10px; font: 13px/1.4 ui-monospace, Menlo, monospace; color: var(--ink); }
+.covercard { display: flex; gap: 16px; align-items: center; }
+.covercard .cc-img { width: 84px; height: 84px; border-radius: 50%; border: 3px solid var(--sea2); font-size: 18px; }
+.cc-txt { display: grid; gap: 4px; min-width: 0; }
+.cc-txt > span { color: var(--mute); font-size: 13px; }
+.cc-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.cc-up { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; min-height: 44px; padding: 0 14px; border-radius: 12px; }

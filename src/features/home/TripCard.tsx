@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { Cover } from '../../components/Cover';
 import { dayColor } from '../../constants';
 import { dday, fmtD } from '../../lib/date';
 import { totalKrw, won } from '../../lib/money';
@@ -19,6 +20,7 @@ export function TripCard({ trip: t, big = false }: { trip: Trip; big?: boolean }
         ))}
       </span>
       <span className="row1">
+        <Cover trip={t} className="tthumb" />
         <span className="city">{t.city || t.title || '여행'}</span>
         {dd && <span className="dd">{dd}</span>}
       </span>

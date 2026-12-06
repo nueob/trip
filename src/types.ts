@@ -79,6 +79,8 @@ export interface Trip {
   flights: Flight[];
   stays: Stay[];
   expenses: Expense[];
+  /** 사용자가 올린 대표 사진(작게 줄인 data URL). 없으면 도시 기본 사진 */
+  cover?: string;
   updated: number;
 }
 

@@ -1,13 +1,13 @@
 import { useMemo } from 'react';
 import { useNavigate } from 'react-router';
 import { EmptyState } from '../../components/EmptyState';
-import { Heart } from '../../components/Heart';
 import { sampleTrip } from '../../data/sampleTrip';
 import { dday } from '../../lib/date';
 import { useTrips } from '../../store/tripStore';
 import { toast, useUi } from '../../store/uiStore';
 import type { Trip } from '../../types';
 import { HomeHeader } from './HomeHeader';
+import { NextTrip } from './NextTrip';
 import { TripCard } from './TripCard';
 import './home.css';
 
@@ -18,7 +18,7 @@ export function HomePage() {
   const openSheet = useUi((s) => s.openSheet);
 
   // 다가오는·진행 중인 여행은 위에 따로, 지난 여행은 연도별로 (최근이 위)
-  const { soon, years } = useMemo(() => {
+  const { soon, years, been } = useMemo(() => {
     const all = Object.values(trips).sort((a, b) => (b.start || '9999').localeCompare(a.start || '9999'));
     const soon: Trip[] = [];
     const years = new Map<string, Trip[]>();
@@ -32,7 +32,8 @@ export function HomePage() {
       }
     }
     soon.reverse(); // 가까운 여행이 먼저
-    return { soon, years: [...years.entries()] };
+    const been = [...years.values()].flat();
+    return { soon, years: [...years.entries()], been };
   }, [trips]);
 
   const makeSample = () => {
@@ -45,7 +46,7 @@ export function HomePage() {
 
   return (
     <section className="home">
-      <HomeHeader />
+      <HomeHeader been={been} />
       <div className="wrap">
         {empty && (
           <EmptyState
@@ -66,21 +67,14 @@ export function HomePage() {
         )}
 
         {ready && !empty && (
-          <section className="group">
-            <h2 className="gh">
-              <Heart size={16} /> 다가오는 여행
-            </h2>
-            {soon.length ? (
-              <div className="cards">
-                {soon.map((t) => (
+          <section className="group next">
+            <NextTrip trip={soon[0]} />
+            {soon.length > 1 && (
+              <div className="cards" style={{ marginTop: 14 }}>
+                {soon.slice(1).map((t) => (
                   <TripCard key={t.id} trip={t} big />
                 ))}
               </div>
-            ) : (
-              <button className="soon-empty stitched" onClick={() => openSheet({ kind: 'trip-new' })}>
-                <b>다음 여행은 어디로 갈까요?</b>
-                <span>눌러서 새 여행 만들기</span>
-              </button>
             )}
           </section>
         )}

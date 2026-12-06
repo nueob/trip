@@ -24,3 +24,4 @@
 .trow { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0; }
 .trow span { display: grid; }
 .trow small { color: var(--mute); font-size: 13px; }
+.credits { margin: 8px 0 0; padding-left: 18px; color: var(--mute); font: 500 12px/1.7 'Pretendard Variable', sans-serif; }
