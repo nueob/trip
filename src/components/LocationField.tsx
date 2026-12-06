@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { geoCache } from '../data';
 import { geocode, geoErrMsg, searchPlaces, type GeoHit } from '../lib/geocode';
+import { googleSearch, hasGoogle } from '../lib/gplaces';
 import { hasLL, llStr, parseLL } from '../lib/geo';
 import { useUi } from '../store/uiStore';
 
@@ -30,7 +31,7 @@ export function LocationField({
   const patch = (ll: { lat: number | null; lng: number | null }) => patchRaw({ ['lat' + suffix]: ll.lat, ['lng' + suffix]: ll.lng });
   const startPick = useUi((s) => s.startPick);
   const [text, setText] = useState(() => llStr({ lat, lng }));
-  const [msg, setMsg] = useState("'찾기'나 '지도에서 찍기'로 넣으면 돼요. 구글맵 링크를 붙여도 돼요.");
+  const [msg, setMsg] = useState("'찾기'를 누르면 이름으로 찾아 줘요. '지도에서 찍기'나 구글맵 링크도 돼요.");
   const [busy, setBusy] = useState(false);
   const [hits, setHits] = useState<GeoHit[]>([]);
   // 한국어 이름은 유명한 곳만 찾히는 경우가 많아, 영어·현지어 검색어를 따로 넣을 수 있게
@@ -68,10 +69,17 @@ export function LocationField({
     setHits([]);
     setMsg('위치를 찾는 중…');
     try {
-      // 주소가 있으면 주소로 정확히 찾고, 이름으로는 후보를 여러 개 보여 준다
-      const byAddr = addr ? await geocode(addr, '', geoCache) : null;
-      const list = nm ? await searchPlaces(nm, city, geoCache) : [];
-      const all = byAddr ? [{ ...byAddr, name: '입력한 주소', addr: addr || '' }, ...list] : list;
+      // 구글 장소 검색 먼저(한국어 이름도 잘 찾힘). 안 되면 OpenStreetMap(Nominatim)
+      const g = await googleSearch(nm || addr || '', nm ? city : '');
+      let all: GeoHit[];
+      if (g && g.length) {
+        all = g;
+      } else {
+        // 주소가 있으면 주소로 정확히 찾고, 이름으로는 후보를 여러 개 보여 준다
+        const byAddr = addr ? await geocode(addr, '', geoCache) : null;
+        const list = nm ? await searchPlaces(nm, city, geoCache) : [];
+        all = byAddr ? [{ ...byAddr, name: '입력한 주소', addr: addr || '' }, ...list] : list;
+      }
       if (all.length === 1) {
         pick(all[0]);
       } else if (all.length) {
@@ -110,7 +118,7 @@ export function LocationField({
               void search();
             }
           }}
-          placeholder={name ? `검색어 (비우면 '${name.slice(0, 14)}')` : '검색어 (영어·현지어도 돼요)'}
+          placeholder={name ? `검색어 (비우면 '${name.slice(0, 14)}')` : hasGoogle() ? '검색어 (한국어 이름도 돼요)' : '검색어 (영어·현지어도 돼요)'}
           aria-label="위치 검색어"
           autoComplete="off"
         />
