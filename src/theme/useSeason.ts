@@ -1,16 +1,12 @@
 import { useEffect } from 'react';
-import { useMatch } from 'react-router';
 import { usePrefs } from '../store/prefsStore';
-import { useTrips } from '../store/tripStore';
 import type { SeasonKey } from '../types';
 import { resolveSeason } from './season';
 
-/** 지금 화면의 계절 (여행 화면이면 그 여행의 출발일 기준) */
+/** 지금 화면의 계절. 자동이면 앱 전체를 오늘 날짜의 계절로 맞춘다 (사용자 요청: 겨울엔 전부 겨울색) */
 export function useCurrentSeason(): SeasonKey {
   const pref = usePrefs((s) => s.season);
-  const m = useMatch('/trip/:id/*');
-  const start = useTrips((s) => (m?.params.id ? s.trips[m.params.id]?.start : undefined));
-  return resolveSeason(pref, start);
+  return resolveSeason(pref);
 }
 
 /** <html data-season>을 맞춘다 */

@@ -1,3 +1,12 @@
+/* 제임스네일체 (Griun / 타이비): 웹사이트 임베딩 허용, 파일 수정 금지라 원본 TTF 그대로 쓴다.
+   용량이 커서 swap: 받는 동안은 Jua로 보이다가 바뀐다 */
+@font-face {
+  font-family: 'TimesNewJames';
+  src: url('../assets/fonts/Griun_TimesNewJames-Rg.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 * { box-sizing: border-box; min-width: 0; }
 html { -webkit-text-size-adjust: 100%; }
 body {
@@ -10,7 +19,7 @@ body {
 }
 body.locked { overflow: hidden; }
 h1, h2, h3, .city, .big, .route, .jua {
-  font-family: Jua, 'Pretendard Variable', sans-serif;
+  font-family: 'TimesNewJames', Jua, 'Pretendard Variable', sans-serif;
   font-weight: 400 !important;
 }
 button, input, select, textarea { font: inherit; color: inherit; }
