@@ -1,32 +1,31 @@
 import { Link } from 'react-router';
-import { Hill, SeasonDeco } from '../../theme/SeasonScene';
-import { useTrips } from '../../store/tripStore';
+import { SeasonDeco } from '../../theme/SeasonScene';
 import { useUi } from '../../store/uiStore';
 
+/** 얇은 계절 띠 + 니트 테두리. 문구 없이 버튼만 둔다 */
 export function HomeHeader() {
-  const saveMsg = useTrips((s) => s.saveMsg);
   const openSheet = useUi((s) => s.openSheet);
   return (
     <header className="top">
-      <SeasonDeco />
+      <SeasonDeco compact />
       <div className="in">
-        <div className="txt">
-          <h1>
-            포근한
-            <br />
-            여행 수첩
-          </h1>
-          <p>지도 위에 일차별 동선을 짜고, 예약과 지출까지 한곳에서.</p>
-          <div className="btns">
-            <button onClick={() => openSheet({ kind: 'trip-new' })}>새 여행</button>
-            <Link className="alt btnlike" to="/prefs">
-              설정
-            </Link>
-          </div>
-          <div className="sync">{saveMsg}</div>
+        <span className="mark" aria-label="여행 수첩">
+          <span className="heart-ico" aria-hidden="true" />
+        </span>
+        <div className="btns">
+          <Link className="iconbtn" to="/prefs" aria-label="설정">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm8.4 4.6-.1-1.1 2-1.6-2-3.4-2.4 1a8 8 0 0 0-1.9-1.1L15.6 4h-4l-.4 2.5c-.7.3-1.3.6-1.9 1.1l-2.4-1-2 3.4 2 1.6a8 8 0 0 0 0 2.2l-2 1.6 2 3.4 2.4-1c.6.5 1.2.8 1.9 1.1l.4 2.5h4l.4-2.5c.7-.3 1.3-.6 1.9-1.1l2.4 1 2-3.4-2-1.6.1-1.1Z"
+              />
+            </svg>
+          </Link>
+          <button className="newbtn" onClick={() => openSheet({ kind: 'trip-new' })}>
+            + 새 여행
+          </button>
         </div>
       </div>
-      <Hill />
     </header>
   );
 }
