@@ -38,3 +38,17 @@ describe('예약 붙여넣기', () => {
     expect(parsePack('{}')).toBeNull();
   });
 });
+
+describe('일정·쇼핑 붙여넣기', () => {
+  it('날짜로 일차에 넣고, 같은 이름은 고친다', () => {
+    const t = trip();
+    const p = parsePack(JSON.stringify({ places: [{ date: '2026-12-29', name: '마켓', time: '18:30', cat: 'sight' }, { date: '2030-01-01', name: '밖' }], shopping: [{ name: '시리얼', store: '코스트코', memo: 'a' }] }))!;
+    expect(mergePack(t, p)).toEqual({ added: 2, updated: 0 });
+    expect(t.days[4].items[0].name).toBe('마켓');
+    expect(t.shopping[0].store).toBe('코스트코');
+    const p2 = parsePack(JSON.stringify({ shopping: [{ name: '시리얼', store: '코스트코', memo: 'b' }] }))!;
+    expect(mergePack(t, p2)).toEqual({ added: 0, updated: 1 });
+    expect(t.shopping.length).toBe(1);
+    expect(t.shopping[0].memo).toBe('b');
+  });
+});

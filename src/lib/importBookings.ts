@@ -1,5 +1,6 @@
-import { normFlight, normStay, normTicket } from '../data/normalize';
-import type { Flight, Stay, Ticket, Trip } from '../types';
+import { normFlight, normPlace, normShop, normStay, normTicket } from '../data/normalize';
+import type { Flight, Place, ShopItem, Stay, Ticket, Trip } from '../types';
+import { diffDays } from './date';
 import { linkExp } from './bookings';
 import { uid } from './id';
 import { syncPlan } from './planSync';
@@ -9,6 +10,10 @@ export interface BookingPack {
   flights?: Partial<Flight>[];
   stays?: Partial<Stay>[];
   tickets?: Partial<Ticket>[];
+  /** 일정에 넣을 장소: date(YYYY-MM-DD)로 일차를 정한다 */
+  places?: (Partial<Place> & { date?: string })[];
+  /** 쇼핑 리스트 */
+  shopping?: Partial<ShopItem>[];
 }
 
 const fKey = (f: Flight) => `${f.no.replace(/\s/g, '').toUpperCase()}|${f.dep.slice(0, 10)}`;
@@ -20,8 +25,8 @@ export function parsePack(raw: string): BookingPack | null {
     const j = JSON.parse(raw.trim());
     if (!j || typeof j !== 'object') return null;
     const arr = (v: unknown) => (Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []);
-    const p: BookingPack = { flights: arr(j.flights), stays: arr(j.stays), tickets: arr(j.tickets) };
-    return p.flights!.length + p.stays!.length + p.tickets!.length ? p : null;
+    const p: BookingPack = { flights: arr(j.flights), stays: arr(j.stays), tickets: arr(j.tickets), places: arr(j.places), shopping: arr(j.shopping) };
+    return p.flights!.length + p.stays!.length + p.tickets!.length + p.places!.length + p.shopping!.length ? p : null;
   } catch {
     return null;
   }
@@ -78,6 +83,38 @@ export function mergePack(t: Trip, p: BookingPack): { added: number; updated: nu
     }
     linkExp(t, k, 'ticket');
     syncPlan(t, k, 'ticket');
+  }
+  for (const raw of p.places || []) {
+    const i = raw.date && t.start ? diffDays(t.start, raw.date) : null;
+    if (i === null || i < 0 || i >= t.days.length) continue;
+    const pl = normPlace({ ...raw, id: undefined, ref: undefined });
+    const items = t.days[i].items;
+    const j = items.findIndex((x) => !x.ref && x.name === pl.name);
+    if (j >= 0) {
+      pl.id = items[j].id;
+      items[j] = pl;
+      updated++;
+    } else {
+      // 시간이 있으면 시간 순서 자리, 없으면 맨 뒤
+      const k = pl.time ? items.findIndex((x) => x.time && x.time > pl.time) : -1;
+      if (k >= 0) items.splice(k, 0, pl);
+      else items.push(pl);
+      added++;
+    }
+  }
+  for (const raw of p.shopping || []) {
+    const it = normShop({ ...raw, id: undefined });
+    const j = t.shopping.findIndex((x) => x.name === it.name);
+    if (j >= 0) {
+      it.id = t.shopping[j].id;
+      it.photos = t.shopping[j].photos;
+      it.done = t.shopping[j].done;
+      t.shopping[j] = it;
+      updated++;
+    } else {
+      t.shopping.push(it);
+      added++;
+    }
   }
   return { added, updated };
 }

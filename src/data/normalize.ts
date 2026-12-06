@@ -27,7 +27,7 @@ export function blank(): Trip {
   };
 }
 
-function normPlace(p: Partial<Place>): Place {
+export function normPlace(p: Partial<Place>): Place {
   return {
     id: str(p.id) || uid(),
     name: str(p.name),
@@ -118,7 +118,7 @@ export function normTicket(raw: Partial<Ticket> | null): Ticket {
 }
 
 export const SHOP_MAX_PHOTOS = 4;
-function normShop(raw: Partial<ShopItem> | null): ShopItem {
+export function normShop(raw: Partial<ShopItem> | null): ShopItem {
   const x: Partial<ShopItem> = raw && typeof raw === 'object' ? raw : {};
   return {
     id: str(x.id) || uid(),
