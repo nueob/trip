@@ -13,3 +13,9 @@
 .form .chk input { width: 22px; min-height: 22px; accent-color: var(--sea); }
 .actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; margin-top: 4px; }
 .actions .danger { margin-right: auto; }
+.geohits { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.geohits button { width: 100%; text-align: left; display: grid; gap: 1px; padding: 8px 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; }
+.geohits button:hover { border-color: var(--sea); }
+.geohits b { font-size: calc(14px * var(--fs)); color: var(--ink); }
+.geohits small { font-size: calc(12px * var(--fs)); color: var(--mute); }
+.geosearch { flex-wrap: wrap; } .geosearch input { flex: 1 1 100%; }

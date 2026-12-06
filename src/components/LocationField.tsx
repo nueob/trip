@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { geoCache } from '../data';
-import { geocode, geoErrMsg } from '../lib/geocode';
+import { geocode, geoErrMsg, searchPlaces, type GeoHit } from '../lib/geocode';
 import { hasLL, llStr, parseLL } from '../lib/geo';
 import { useUi } from '../store/uiStore';
 
@@ -30,8 +30,11 @@ export function LocationField({
   const patch = (ll: { lat: number | null; lng: number | null }) => patchRaw({ ['lat' + suffix]: ll.lat, ['lng' + suffix]: ll.lng });
   const startPick = useUi((s) => s.startPick);
   const [text, setText] = useState(() => llStr({ lat, lng }));
-  const [msg, setMsg] = useState('구글맵에서 장소 링크(긴 주소)를 복사해 붙여넣어도 돼요.');
+  const [msg, setMsg] = useState("'찾기'나 '지도에서 찍기'로 넣으면 돼요. 구글맵 링크를 붙여도 돼요.");
   const [busy, setBusy] = useState(false);
+  const [hits, setHits] = useState<GeoHit[]>([]);
+  // 한국어 이름은 유명한 곳만 찾히는 경우가 많아, 영어·현지어 검색어를 따로 넣을 수 있게
+  const [q, setQ] = useState('');
 
   // 지도 찍기·이름 검색으로 좌표가 바뀌면 입력칸도 맞춘다
   useEffect(() => {
@@ -56,22 +59,26 @@ export function LocationField({
   }
 
   async function search() {
-    const nm = (name || '').trim();
-    if (!nm) {
+    const nm = (q || name || '').trim();
+    if (!nm && !addr) {
       setMsg('먼저 이름을 넣어 주세요.');
       return;
     }
     setBusy(true);
+    setHits([]);
     setMsg('위치를 찾는 중…');
     try {
-      // 숙소는 주소가 있으면 주소로 먼저 찾는다
-      const r = (addr && (await geocode(addr, '', geoCache))) || (await geocode(nm, city, geoCache));
-      if (r) {
-        patch(r);
-        setText(llStr(r));
-        setMsg('찾았어요. 지도에서 위치가 맞는지 확인해 주세요.');
+      // 주소가 있으면 주소로 정확히 찾고, 이름으로는 후보를 여러 개 보여 준다
+      const byAddr = addr ? await geocode(addr, '', geoCache) : null;
+      const list = nm ? await searchPlaces(nm, city, geoCache) : [];
+      const all = byAddr ? [{ ...byAddr, name: '입력한 주소', addr: addr || '' }, ...list] : list;
+      if (all.length === 1) {
+        pick(all[0]);
+      } else if (all.length) {
+        setHits(all);
+        setMsg('맞는 곳을 골라 주세요.');
       } else {
-        setMsg('찾지 못했어요. 구글맵 링크를 붙이거나 지도에서 찍어 주세요.');
+        setMsg('찾지 못했어요. 한국어 이름은 유명한 곳만 찾히는 경우가 많아요. 검색어 칸에 영어나 현지어 이름(예: Universal Studios Japan)을 넣어 보거나, 지도에서 찍어 주세요.');
       }
     } catch (e) {
       setMsg(geoErrMsg(e));
@@ -79,20 +86,53 @@ export function LocationField({
     setBusy(false);
   }
 
+  function pick(h: GeoHit) {
+    const ll = { lat: +h.lat.toFixed(6), lng: +h.lng.toFixed(6) };
+    patch(ll);
+    setText(llStr(ll));
+    setHits([]);
+    setMsg(`${h.name}${h.addr ? ' (' + h.addr + ')' : ''} 위치로 넣었어요. 지도에서 맞는지 확인해 주세요.`);
+  }
+
   return (
     <>
       <label>
         {label}
-        <input name={'ll' + suffix} value={text} onChange={(e) => onText(e.target.value)} placeholder="35.7148, 139.7967 또는 구글맵 링크" autoComplete="off" />
+        <input name={'ll' + suffix} value={text} onChange={(e) => onText(e.target.value)} placeholder="자동으로 채워져요 (구글맵 링크 붙여도 OK)" autoComplete="off" />
       </label>
-      <div className="btns">
+      <div className="btns geosearch">
+        <input
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              void search();
+            }
+          }}
+          placeholder={name ? `검색어 (비우면 '${name.slice(0, 14)}')` : '검색어 (영어·현지어도 돼요)'}
+          aria-label="위치 검색어"
+          autoComplete="off"
+        />
         <button type="button" className="ghost" onClick={search} disabled={busy}>
-          {busy ? '찾는 중…' : '이름으로 찾기'}
+          {busy ? '찾는 중…' : '찾기'}
         </button>
         <button type="button" className="ghost" onClick={() => startPick(suffix)}>
           지도에서 찍기
         </button>
       </div>
+      {hits.length > 0 && (
+        <ul className="geohits" aria-label="찾은 장소">
+          {hits.map((h, i) => (
+            <li key={i}>
+              <button type="button" onClick={() => pick(h)}>
+                <b>{h.name}</b>
+                {h.addr && <small>{h.addr}</small>}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
       <p className="hint" aria-live="polite">
         {msg}
       </p>

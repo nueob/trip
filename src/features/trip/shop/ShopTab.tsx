@@ -61,7 +61,7 @@ export function ShopTab({ trip: t }: { trip: Trip }) {
       <ul className="shoplist">
         {list.map((s) => (
           <li key={s.id} className={'shopitem' + (s.done ? ' done' : '')}>
-            <button className="chk" role="checkbox" aria-checked={s.done} aria-label={`${s.name} ${s.done ? '샀어요' : '아직 안 샀어요'}`} onClick={() => toggle(s)}>
+            <button className="shchk" role="checkbox" aria-checked={s.done} aria-label={`${s.name} ${s.done ? '샀어요' : '아직 안 샀어요'}`} onClick={() => toggle(s)}>
               <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
                 <path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
               </svg>

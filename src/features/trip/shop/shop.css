@@ -12,9 +12,9 @@
 
 .shoplist { list-style: none; margin: 0 0 90px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 10px; }
 .shopitem { display: flex; align-items: center; gap: 4px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 8px 10px 8px 6px; box-shadow: var(--sh); }
-.chk { flex: none; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; color: transparent; }
-.chk svg { width: 26px; height: 26px; padding: 4px; border-radius: 50%; border: 2px solid var(--stitch); box-sizing: border-box; }
-.shopitem.done .chk svg { background: var(--sea); border-color: var(--sea); color: #fff; }
+.shchk { flex: none; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; color: transparent; }
+.shchk svg { width: 26px; height: 26px; padding: 4px; border-radius: 50%; border: 2px solid var(--stitch); box-sizing: border-box; }
+.shopitem.done .shchk svg { background: var(--sea); border-color: var(--sea); color: #fff; }
 .sh-main { flex: 1; display: flex; align-items: center; gap: 12px; text-align: left; padding: 0; min-height: 72px; }
 .sh-ph { flex: none; width: 64px; height: 64px; border-radius: 14px; overflow: hidden; display: grid; place-items: center; background: var(--sea2); color: var(--sea); position: relative; }
 .sh-ph img { width: 100%; height: 100%; object-fit: cover; }

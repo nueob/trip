@@ -130,3 +130,53 @@ export async function geocodeMany(
   }
   return out;
 }
+
+export interface GeoHit extends LatLng {
+  name: string;
+  addr: string;
+}
+
+async function fetchList(q: string, box?: Box): Promise<GeoHit[]> {
+  let url = `${ENDPOINT}?format=jsonv2&limit=5&accept-language=ko&q=${encodeURIComponent(q)}`;
+  if (box) url += `&bounded=1&viewbox=${box.join(',')}`;
+  const r = await fetch(url, { headers: { Accept: 'application/json' } });
+  if (r.status === 429) throw new GeoError('rate_limited');
+  if (!r.ok) throw new GeoError('http');
+  const j = (await r.json()) as { lat: string; lon: string; name?: string; display_name?: string }[];
+  return j
+    .map((h) => {
+      const parts = (h.display_name || '').split(',').map((x) => x.trim());
+      return { lat: +h.lat, lng: +h.lon, name: h.name || parts[0] || q, addr: parts.slice(1, 4).join(', ') };
+    })
+    .filter((h) => Number.isFinite(h.lat) && Number.isFinite(h.lng));
+}
+
+/**
+ * 고를 수 있게 후보 여러 개(최대 5)를 돌려준다. 도시 둘레 안 → 전체 순서, 이름 변형도 시도.
+ * 버튼을 눌렀을 때만 부른다 (Nominatim 규칙: 자동완성 금지).
+ */
+export async function searchPlaces(name: string, city?: string, cache?: GeoCache): Promise<GeoHit[]> {
+  const vs = nameVariants(name).slice(0, 2);
+  if (!vs.length) return [];
+  const box = city && city.trim() ? await cityBox(city, cache) : null;
+  const seen = new Set<string>();
+  const out: GeoHit[] = [];
+  const add = (hs: GeoHit[]) => {
+    for (const h of hs) {
+      const k = h.lat.toFixed(4) + ',' + h.lng.toFixed(4);
+      if (!seen.has(k)) {
+        seen.add(k);
+        out.push(h);
+      }
+    }
+  };
+  for (const v of vs) {
+    if (box) add(await enqueue(() => fetchList(v, box)));
+    if (out.length >= 3) return out.slice(0, 5);
+  }
+  if (!out.length) for (const v of vs) {
+    add(await enqueue(() => fetchList(v)));
+    if (out.length) break;
+  }
+  return out.slice(0, 5);
+}
