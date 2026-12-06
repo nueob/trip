@@ -24,13 +24,6 @@
 .bphoto:hover .cover, .bphoto:focus-visible .cover { transform: translateY(-3px) scale(1.04); }
 .bname { --fs: var(--fs-head); margin-top: 4px; font-family: var(--font-head), sans-serif; font-size: calc(18px * var(--fs)); line-height: 1.1; max-width: 84px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-shadow: 0 1px 6px rgba(10, 25, 50, 0.4); }
 .byear { font: 600 calc(11px * var(--fs))/1 'Pretendard Variable', sans-serif; opacity: 0.8; }
-/* 카메라 배지: 보이는 원은 26px, 누르는 영역은 40px */
-.cam {
-  position: absolute; top: 46px; right: -4px; width: 40px; height: 40px; display: grid; place-items: center; cursor: pointer;
-}
-.cam::before { content: ''; position: absolute; inset: 7px; border-radius: 50%; background: #fff; box-shadow: 0 2px 8px rgba(10, 25, 55, 0.3); }
-.cam svg { position: relative; color: var(--sea); }
-.cam:hover::before { background: var(--sea2); }
 
 /* 대표 사진 공통 */
 .cover { display: grid; place-items: center; overflow: hidden; flex: none; background: linear-gradient(150deg, #9cc0e6, #3e6aa0); }

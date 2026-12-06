@@ -61,3 +61,18 @@ describe('예약 ↔ 가계부 연동', () => {
     expect(nights(t.stays[0])).toBe(2);
   });
 });
+
+describe('기차·입장권·식당 예약', () => {
+  it('가계부 반영과 분류', () => {
+    const t = norm({ id: 't', rate: 9, tickets: [{ kind: 'nope', title: 'USJ' }] });
+    expect(t.tickets[0]).toMatchObject({ kind: 'attraction', people: 1, tob: true });
+    const k = { ...t.tickets[0], kind: 'train' as const, from: '신오사카', to: '도쿄', date: '2026-05-02', price: 14000, cur: 'JPY' };
+    linkExp(t, k, 'ticket');
+    expect(t.expenses[0]).toMatchObject({ ref: k.id, cat: 'move', amount: 14000, title: '기차 신오사카→도쿄', date: '2026-05-02' });
+    linkExp(t, { ...k, kind: 'restaurant', title: '이치란' }, 'ticket');
+    expect(t.expenses).toHaveLength(1);
+    expect(t.expenses[0]).toMatchObject({ cat: 'food', title: '식당 이치란' });
+    linkExp(t, { ...k, tob: false }, 'ticket');
+    expect(t.expenses).toHaveLength(0);
+  });
+});

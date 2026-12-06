@@ -1,4 +1,4 @@
-import type { Day, Expense, Flight, Place, ShopItem, Stay, Trip } from '../types';
+import type { Day, Expense, Flight, Place, ShopItem, Stay, Ticket, TicketKind, Trip } from '../types';
 import { CATS, ECATS } from '../constants';
 import { nDays } from '../lib/date';
 import { nn } from '../lib/geo';
@@ -22,6 +22,7 @@ export function blank(): Trip {
     stays: [],
     expenses: [],
     shopping: [],
+    tickets: [],
     updated: Date.now(),
   };
 }
@@ -86,6 +87,29 @@ function normExpense(e: Partial<Expense>): Expense {
   return out;
 }
 
+const TKINDS: TicketKind[] = ['train', 'attraction', 'restaurant'];
+function normTicket(raw: Partial<Ticket> | null): Ticket {
+  const x: Partial<Ticket> = raw && typeof raw === 'object' ? raw : {};
+  return {
+    id: str(x.id) || uid(),
+    kind: TKINDS.includes(x.kind as TicketKind) ? (x.kind as TicketKind) : 'attraction',
+    title: str(x.title),
+    from: str(x.from),
+    to: str(x.to),
+    date: str(x.date),
+    time: str(x.time),
+    endTime: str(x.endTime),
+    people: Math.max(1, Math.floor(+(x.people as number) || 1)),
+    seat: str(x.seat),
+    code: str(x.code),
+    addr: str(x.addr),
+    price: x.price === undefined || x.price === null ? '' : (x.price as string | number),
+    cur: str(x.cur) || 'KRW',
+    tob: x.tob !== false,
+    memo: str(x.memo),
+  };
+}
+
 export const SHOP_MAX_PHOTOS = 4;
 function normShop(raw: Partial<ShopItem> | null): ShopItem {
   const x: Partial<ShopItem> = raw && typeof raw === 'object' ? raw : {};
@@ -126,6 +150,7 @@ export function norm(input: unknown): Trip {
     stays: arr<Partial<Stay>>(t.stays).map(normStay),
     expenses: arr<Partial<Expense>>(t.expenses).map(normExpense),
     shopping: arr<Partial<ShopItem>>(t.shopping).map(normShop),
+    tickets: arr<Partial<Ticket>>(t.tickets).map(normTicket),
     updated: +(t.updated as number) || Date.now(),
   };
   if (typeof t.cover === 'string' && t.cover.startsWith('data:image/')) out.cover = t.cover;

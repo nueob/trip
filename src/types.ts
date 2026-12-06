@@ -64,6 +64,34 @@ export interface Expense {
   memo: string;
 }
 
+/** 항공·숙소 말고 다른 예약: 기차(버스), 입장권·어트랙션, 식당 */
+export type TicketKind = 'train' | 'attraction' | 'restaurant';
+export interface Ticket {
+  id: string;
+  kind: TicketKind;
+  /** 열차 이름·편명 / 시설 이름 / 식당 이름 */
+  title: string;
+  /** 기차: 출발역·도착역 */
+  from: string;
+  to: string;
+  /** YYYY-MM-DD */
+  date: string;
+  /** HH:mm 출발·입장·예약 시각 */
+  time: string;
+  /** HH:mm 도착 시각 (기차) */
+  endTime: string;
+  people: number;
+  /** 좌석 (호차·좌석) */
+  seat: string;
+  /** 예약번호 */
+  code: string;
+  addr: string;
+  price: string | number;
+  cur: string;
+  tob: boolean;
+  memo: string;
+}
+
 /** 쇼핑 리스트 항목. 사진은 줄인 data URL로 여행 안에 함께 저장 */
 export interface ShopItem {
   id: string;
@@ -93,6 +121,7 @@ export interface Trip {
   days: Day[];
   flights: Flight[];
   stays: Stay[];
+  tickets: Ticket[];
   expenses: Expense[];
   shopping: ShopItem[];
   /** 사용자가 올린 대표 사진(작게 줄인 data URL). 없으면 도시 기본 사진 */

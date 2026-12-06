@@ -1,17 +1,64 @@
-.pass { background: var(--card); border-radius: 24px; border: 1px solid var(--line); margin-bottom: 12px; display: grid; grid-template-columns: minmax(0, 1fr) auto; overflow: hidden; text-align: left; padding: 0; width: 100%; box-shadow: var(--sh); position: relative; }
-.pass .main { padding: 16px 16px 16px 20px; display: grid; gap: 2px; }
-/* 보딩패스 절취선과 반원 홈 */
-.pass .stub { border-left: 2px dashed var(--line); padding: 16px 18px 16px 14px; display: grid; align-content: center; gap: 2px; font-size: calc(13px * var(--fs)); color: var(--mute); min-width: 104px; position: relative; }
-.pass .stub::before, .pass .stub::after { content: ''; position: absolute; left: -10px; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 1px solid var(--line); }
-.pass .stub::before { top: -10px; }
-.pass .stub::after { bottom: -10px; }
-.pass .stub b { color: var(--ink); font-size: calc(15px * var(--fs)); letter-spacing: 0.04em; }
-.route { display: flex; align-items: center; gap: 10px; font-size: calc(28px * var(--fs)); letter-spacing: -0.01em; }
-.route i { flex: 1; height: 2px; background: var(--line); position: relative; }
-.route i::after { content: ''; position: absolute; right: -2px; top: -4px; border: 5px solid transparent; border-left: 8px solid var(--mute); }
-.pass .when { font-size: calc(14px * var(--fs)); color: var(--mute); }
-.pass .when.warn { color: var(--coral); }
-.pass .ttl { font-weight: 700; font-size: calc(17px * var(--fs)); display: flex; align-items: center; gap: 8px; }
-.hbadge { flex: none; width: 22px; height: 22px; border-radius: 6px; background: #222; color: #fff; font-size: calc(12px * var(--fs)); font-weight: 800; display: grid; place-items: center; }
-.price { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 700; color: var(--ink); margin-top: 4px; }
-.price small { font-weight: 500; color: var(--mute); }
+/* 예약 종류별 색 */
+.tk-flight, .tkc-flight { --t1: #1d3560; --t2: #4f82bd; --tc: #2d5b8c; }
+.tk-stay, .tkc-stay { --t1: #3a3470; --t2: #8a7cc4; --tc: #5a4f9c; }
+.tk-train, .tkc-train { --t1: #0e5a5f; --t2: #3fa3a4; --tc: #157a7c; }
+.tk-attraction, .tkc-attraction { --t1: #9a2f55; --t2: #e3708a; --tc: #c0446a; }
+.tk-restaurant, .tkc-restaurant { --t1: #8a4a1b; --t2: #d99a4e; --tc: #b0662a; }
+
+.addbar { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 2px 10px; margin-bottom: 4px; }
+.addchip { flex: none; display: inline-flex; align-items: center; gap: 6px; border-radius: 99px; background: var(--card); border: 1.5px solid var(--line); color: var(--tc); font-weight: 800; font-size: calc(14px * var(--fs)); }
+.addchip:hover { border-color: var(--tc); }
+
+.bsec { margin-bottom: 18px; }
+.bsec-h { display: flex; align-items: center; gap: 6px; margin: 6px 4px 10px; font-size: calc(20px * var(--fs)); color: var(--tc); }
+.bsec-h small { font: 700 calc(12px * var(--fs-body)) 'Pretendard Variable', sans-serif; color: var(--mute); background: var(--sea2); padding: 3px 8px; border-radius: 99px; }
+.tks { display: grid; gap: 12px; }
+
+/* 표 껍데기: 그라데이션 본문 + 점선 절취선 + 반원 홈 */
+.tk {
+  width: 100%; padding: 0; display: flex; text-align: left; color: #fff; border-radius: 20px; overflow: hidden; position: relative;
+  background: linear-gradient(135deg, var(--t1) 0%, var(--t2) 100%); box-shadow: 0 10px 24px light-dark(rgba(25, 45, 80, 0.2), rgba(0, 0, 0, 0.45));
+  transition: transform 0.2s;
+}
+.tk:hover { transform: translateY(-2px); }
+.tk-main { flex: 1; min-width: 0; padding: 14px 16px 16px 18px; display: grid; gap: 4px; align-content: start; }
+.tk-label { display: inline-flex; align-items: center; gap: 6px; font: 800 calc(10.5px * var(--fs))/1 'Pretendard Variable', sans-serif; letter-spacing: 0.2em; opacity: 0.8; margin-bottom: 4px; }
+.tk-stub {
+  flex: none; width: 108px; padding: 14px 12px; display: grid; align-content: center; gap: 8px; position: relative;
+  background: rgba(255, 255, 255, 0.12); border-left: 2px dashed rgba(255, 255, 255, 0.45);
+}
+.tk-stub::before, .tk-stub::after { content: ''; position: absolute; left: -11px; width: 20px; height: 20px; border-radius: 50%; background: var(--bg); }
+.tk-stub::before { top: -10px; }
+.tk-stub::after { bottom: -10px; }
+.tk-kv { display: grid; gap: 1px; min-width: 0; }
+.tk-kv small { font-size: calc(11px * var(--fs)); opacity: 0.75; }
+.tk-kv b { font-size: calc(14px * var(--fs)); letter-spacing: 0.03em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tk-big { --fs: var(--fs-head); font-family: var(--font-head); font-weight: 400; font-size: calc(26px * var(--fs)); line-height: 1; }
+
+.tk-route { display: flex; align-items: center; gap: 10px; }
+.tk-code { display: grid; min-width: 0; }
+.tk-code.r { text-align: right; }
+.tk-code b { font-size: calc(30px * var(--fs)); font-weight: 800; letter-spacing: 0.02em; line-height: 1.05; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tk-code b.st { --fs: var(--fs-head); font-family: var(--font-head); font-weight: 400; font-size: calc(24px * var(--fs)); letter-spacing: 0; }
+.tk-code small { font-size: calc(13px * var(--fs)); font-weight: 700; opacity: 0.85; }
+.tk-line { flex: 1; min-width: 44px; display: flex; align-items: center; gap: 6px; }
+.tk-line::before, .tk-line::after { content: ''; flex: 1; height: 2px; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.75) 0 6px, transparent 6px 11px); }
+.tk-line svg { flex: none; transform: rotate(90deg); }
+.tk-line.rail::before, .tk-line.rail::after { height: 4px; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.85) 0 3px, transparent 3px 8px); }
+.tk-line.rail svg { transform: none; }
+.tk-title { --fs: var(--fs-head); font-family: var(--font-head); font-weight: 400; font-size: calc(24px * var(--fs)); line-height: 1.15; }
+.tk-cols { display: flex; gap: 18px; margin-top: 2px; }
+.tk-cols span { display: grid; }
+.tk-cols small { font-size: calc(11px * var(--fs)); opacity: 0.75; }
+.tk-cols b { font-size: calc(16px * var(--fs)); }
+.tk-sub { font-size: calc(13px * var(--fs)); opacity: 0.85; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tk-sub.warn { color: #ffe1a8; opacity: 1; }
+.tk-price { margin-top: 2px; font-weight: 800; font-size: calc(14px * var(--fs)); font-variant-numeric: tabular-nums; }
+.tk-price small { font-weight: 600; opacity: 0.8; }
+/* 식당 예약은 따뜻한 영수증 느낌의 줄무늬를 살짝 */
+.tk-restaurant { background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.04) 0 2px, transparent 2px 6px), linear-gradient(135deg, var(--t1), var(--t2)); }
+/* 입장권은 양쪽 가장자리에 톱니 */
+.tk-attraction { -webkit-mask: radial-gradient(circle at 0 50%, transparent 7px, #000 7.5px) left/51% 22px repeat-y, radial-gradient(circle at 100% 50%, transparent 7px, #000 7.5px) right/51% 22px repeat-y; mask: radial-gradient(circle at 0 50%, transparent 7px, #000 7.5px) left/51% 22px repeat-y, radial-gradient(circle at 100% 50%, transparent 7px, #000 7.5px) right/51% 22px repeat-y; }
+@media (min-width: 900px) {
+  .tks { grid-template-columns: 1fr; }
+}

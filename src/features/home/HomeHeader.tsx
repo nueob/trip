@@ -1,5 +1,4 @@
 import { Link } from 'react-router';
-import { CameraIcon, CoverButton } from '../../components/CoverButton';
 import { Cover } from '../../components/Cover';
 import { SeasonDeco } from '../../theme/SeasonScene';
 import { useUi } from '../../store/uiStore';
@@ -38,9 +37,6 @@ export function HomeHeader({ been }: { been: Trip[] }) {
                     <span className="bname">{(t.city || t.title || '여행').split(/[,·/&]/)[0].trim()}</span>
                     <span className="byear">{t.start ? t.start.slice(2, 4) + '.' + t.start.slice(5, 7) : ''}</span>
                   </Link>
-                  <CoverButton tripId={t.id} className="cam" title={`${t.city || '여행'} 대표 사진 바꾸기`}>
-                    <CameraIcon />
-                  </CoverButton>
                 </li>
               ))}
             </ul>

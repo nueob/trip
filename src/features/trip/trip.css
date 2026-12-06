@@ -34,3 +34,9 @@
 .cc-txt > span { color: var(--mute); font-size: calc(13px * var(--fs)); }
 .cc-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
 .cc-up { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; min-height: 44px; padding: 0 14px; border-radius: 12px; }
+/* 헤더의 대표 사진: 카메라 배지로 바꾼다 (홈 동그라미에 쓰임) */
+.tcover { position: relative; flex: none; width: 52px; height: 52px; margin-right: 8px; }
+.tcover .cover { width: 52px; height: 52px; border-radius: 50%; border: 2.5px solid rgba(255, 255, 255, 0.9); box-shadow: 0 4px 12px rgba(10, 25, 55, 0.3); font-size: 14px; }
+.tcam { position: absolute; right: -12px; bottom: -12px; width: 40px; height: 40px; display: grid; place-items: center; cursor: pointer; }
+.tcam::before { content: ''; position: absolute; inset: 9px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(10, 25, 55, 0.3); }
+.tcam svg { position: relative; color: var(--sea); }

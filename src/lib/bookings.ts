@@ -1,4 +1,4 @@
-import type { Flight, Stay, Trip } from '../types';
+import type { Flight, Stay, Ticket, TicketKind, Trip } from '../types';
 import { dateOf } from './date';
 import { uid } from './id';
 import { toNum } from './money';
@@ -7,7 +7,16 @@ import { toNum } from './money';
  * 예약(항공/숙소)의 '가계부에 반영'에 맞춰 지출을 만들고, 고치고, 지운다.
  * 지출의 ref가 예약 id를 가리킨다. trip.expenses를 직접 바꾼다.
  */
-export function linkExp(t: Trip, b: Flight | Stay, kind: 'flight' | 'stay'): void {
+export const TICKET_INFO: Record<TicketKind, { label: string; cat: 'move' | 'sight' | 'food'; add: string }> = {
+  train: { label: '기차·버스', cat: 'move', add: '기차' },
+  attraction: { label: '입장권·어트랙션', cat: 'sight', add: '입장권' },
+  restaurant: { label: '식당 예약', cat: 'food', add: '식당' },
+};
+
+const tkTitle = (b: Ticket) =>
+  b.kind === 'train' ? `${TICKET_INFO.train.add} ${[b.from, b.to].filter(Boolean).join('→') || b.title}` : `${b.kind === 'restaurant' ? '식당' : '입장'} ${b.title}`;
+
+export function linkExp(t: Trip, b: Flight | Stay | Ticket, kind: 'flight' | 'stay' | 'ticket'): void {
   const i = t.expenses.findIndex((e) => e.ref === b.id);
   const amt = toNum(b.price) || 0;
   if (!b.tob || !amt) {
@@ -17,14 +26,15 @@ export function linkExp(t: Trip, b: Flight | Stay, kind: 'flight' | 'stay'): voi
   const prev = i >= 0 ? t.expenses[i] : null;
   const f = b as Flight;
   const s = b as Stay;
+  const k = b as Ticket;
   const e = {
     id: prev ? prev.id : uid(),
     ref: b.id,
     amount: amt,
     cur: b.cur || 'KRW',
-    cat: kind === 'flight' ? ('air' as const) : ('stay' as const),
-    title: kind === 'flight' ? `항공 ${f.from}→${f.to}` : `숙소 ${s.name}`,
-    date: kind === 'flight' ? (f.dep || '').slice(0, 10) : s.checkin || '',
+    cat: kind === 'flight' ? ('air' as const) : kind === 'stay' ? ('stay' as const) : TICKET_INFO[k.kind].cat,
+    title: kind === 'flight' ? `항공 ${f.from}→${f.to}` : kind === 'stay' ? `숙소 ${s.name}` : tkTitle(k),
+    date: kind === 'flight' ? (f.dep || '').slice(0, 10) : kind === 'stay' ? s.checkin || '' : k.date,
     pay: prev ? prev.pay : '카드',
     memo: prev ? prev.memo : '',
   };
