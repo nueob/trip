@@ -52,3 +52,10 @@ describe('일정·쇼핑 붙여넣기', () => {
     expect(t.shopping[0].memo).toBe('b');
   });
 });
+
+describe('폰에서 복사한 글', () => {
+  it('굽은 따옴표·앞뒤 글이 붙어도 읽는다', () => {
+    const p = parsePack('여기요\n```\n{\u201Cshopping\u201D:[{\u201Cname\u201D:\u201C시리얼\u201D}]}\n```');
+    expect(p?.shopping?.[0].name).toBe('시리얼');
+  });
+});

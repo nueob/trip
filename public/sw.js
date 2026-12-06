@@ -1,6 +1,6 @@
 // 홈 화면 앱용 서비스 워커: 한 번 연 화면·파일을 저장해 두고, 인터넷이 없어도 열리게 한다.
 // 지도 타일·구글 같은 다른 사이트 요청은 건드리지 않는다. 여행 데이터는 원래 기기(IndexedDB)에 있다.
-const CACHE = 'trip-v1';
+const CACHE = 'trip-v2';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => {
   e.waitUntil(

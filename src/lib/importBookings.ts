@@ -22,7 +22,16 @@ const tKey = (k: Ticket) => `${k.kind}|${k.title}|${k.code}|${k.date}|${k.from}|
 
 export function parsePack(raw: string): BookingPack | null {
   try {
-    const j = JSON.parse(raw.trim());
+    // 폰에서 복사하면 따옴표가 “ ”로 바뀌거나 앞뒤에 다른 글·보이지 않는 문자가 붙기도 한다
+    let txt = raw
+      .replace(/[\u201C\u201D\u201E\u201F\u2033\uFF02]/g, '"')
+      .replace(/[\u2018\u2019\u201A\u201B]/g, "'")
+      .replace(/[\u200B-\u200D\uFEFF\u00A0]/g, ' ')
+      .trim();
+    const a = txt.indexOf('{');
+    const b = txt.lastIndexOf('}');
+    if (a >= 0 && b > a) txt = txt.slice(a, b + 1);
+    const j = JSON.parse(txt);
     if (!j || typeof j !== 'object') return null;
     const arr = (v: unknown) => (Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []);
     const p: BookingPack = { flights: arr(j.flights), stays: arr(j.stays), tickets: arr(j.tickets), places: arr(j.places), shopping: arr(j.shopping) };
