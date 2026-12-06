@@ -19,3 +19,11 @@
 .geohits b { font-size: calc(14px * var(--fs)); color: var(--ink); }
 .geohits small { font-size: calc(12px * var(--fs)); color: var(--mute); }
 .geosearch { flex-wrap: wrap; } .geosearch input { flex: 1 1 100%; }
+/* iOS 사파리: 날짜·시간 입력칸이 고유 최소 너비 때문에 두 칸짜리 줄에서 옆 칸과 겹치고 화면 밖으로 넘치던 것 */
+.form label, .form .row2 > * { min-width: 0; }
+.form input[type='date'], .form input[type='time'], .form input[type='datetime-local'] { -webkit-appearance: none; appearance: none; display: block; min-width: 0; max-width: 100%; box-sizing: border-box; text-align: left; }
+.form input[type='date']::-webkit-date-and-time-value, .form input[type='time']::-webkit-date-and-time-value, .form input[type='datetime-local']::-webkit-date-and-time-value { text-align: left; margin: 0; }
+/* 시트가 옆으로 밀리지 않게: 가로 스크롤 막고 세로로만 움직이게 */
+.sheet { overflow: hidden; overscroll-behavior: contain; }
+.sheet .box { overflow-x: hidden; overscroll-behavior: contain; touch-action: pan-y; }
+.sheet .box > * { max-width: 100%; }
