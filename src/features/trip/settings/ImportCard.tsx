@@ -23,7 +23,7 @@ export function ImportCard({ trip: t }: { trip: Trip }) {
       <p className="hint">Claude가 정리해 준 예약 글을 붙여넣으면 예약 탭·일정·가계부에 한 번에 들어가요. 같은 예약은 새로 만들지 않고 고쳐요.</p>
       <textarea className="codebox" value={raw} onChange={(e) => setRaw(e.target.value)} aria-label="예약 붙여넣기" style={{ minHeight: 90, fontSize: 16 }} />
       <div className="btns" style={{ marginTop: 10 }}>
-        <button onClick={run} disabled={!raw.trim()}>
+        <button className="pri" onClick={run} disabled={!raw.trim()}>
           예약 넣기
         </button>
       </div>
