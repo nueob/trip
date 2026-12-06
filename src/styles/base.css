@@ -9,17 +9,22 @@
 }
 * { box-sizing: border-box; min-width: 0; }
 html { -webkit-text-size-adjust: 100%; }
+/* 글씨 설정 (설정 > 글씨). --fs는 요소마다 쓰는 배율: 본문은 --fs-body, 제목류는 --fs-head */
+:root { --fs-body: 1; --fs-head: 1; --fs: var(--fs-body); --font-head: 'TimesNewJames', Jua, 'Pretendard Variable', sans-serif; }
 body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font: 16px/1.5 'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  font: calc(16px * var(--fs))/1.5 'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   overflow-x: clip;
   -webkit-tap-highlight-color: transparent;
 }
 body.locked { overflow: hidden; }
-h1, h2, h3, .city, .big, .route, .jua {
-  font-family: 'TimesNewJames', Jua, 'Pretendard Variable', sans-serif;
+h1 { font-size: calc(2em * var(--fs-head)); }
+h2 { font-size: calc(1.5em * var(--fs-head)); }
+h3 { font-size: calc(1.17em * var(--fs-head)); }
+h1, h2, h3, .city, .big, .route, .jua { --fs: var(--fs-head);
+  font-family: var(--font-head), 'Pretendard Variable', sans-serif;
   font-weight: 400 !important;
 }
 button, input, select, textarea { font: inherit; color: inherit; }
@@ -44,8 +49,8 @@ a { color: var(--sea); }
 .scroll { overflow-x: auto; scrollbar-width: none; }
 .scroll::-webkit-scrollbar { display: none; }
 .btns { display: flex; gap: 8px; flex-wrap: wrap; }
-.hint { font-size: 13px; color: var(--mute); margin: 0; }
-.nothing { color: var(--mute); font-size: 14px; padding: 6px 0 16px; margin: 0; }
+.hint { font-size: calc(13px * var(--fs)); color: var(--mute); margin: 0; }
+.nothing { color: var(--mute); font-size: calc(14px * var(--fs)); padding: 6px 0 16px; margin: 0; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 /* 카드 안쪽 바느질 점선 */
 .stitched { outline: 2px dashed var(--stitch); outline-offset: -8px; }

@@ -6,6 +6,7 @@ import { HomePage } from './features/home/HomePage';
 import { PrefsPage } from './features/prefs/PrefsPage';
 import { useTrips } from './store/tripStore';
 import { useApplySeason, useCurrentSeason } from './theme/useSeason';
+import { useApplyText } from './theme/useText';
 
 // 지도(Leaflet)가 든 여행 화면은 따로 불러온다
 const TripPage = lazy(() => import('./features/trip/TripPage').then((m) => ({ default: m.TripPage })));
@@ -13,6 +14,7 @@ const TripPage = lazy(() => import('./features/trip/TripPage').then((m) => ({ de
 export default function App() {
   const season = useCurrentSeason();
   useApplySeason(season);
+  useApplyText();
   useEffect(() => {
     void useTrips.getState().init();
   }, []);

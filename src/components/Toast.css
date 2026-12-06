@@ -1,7 +1,7 @@
 .toast {
   position: fixed; left: 50%; bottom: calc(86px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 1100;
   background: #2b2230; color: #fff; border-radius: 14px; padding: 6px 6px 6px 16px; display: flex; align-items: center; gap: 10px;
-  font-size: 15px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3); width: max-content; max-width: calc(100% - 24px); min-height: 50px;
+  font-size: calc(15px * var(--fs)); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3); width: max-content; max-width: calc(100% - 24px); min-height: 50px;
   animation: toast-in 0.2s ease-out;
 }
 .toast span { padding: 6px 10px 6px 0; }

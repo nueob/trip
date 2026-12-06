@@ -3,6 +3,7 @@ import { useTrips } from '../../store/tripStore';
 import { COVERS } from '../../lib/cover';
 import { RestoreBackup } from './RestoreBackup';
 import { SeasonPicker } from './SeasonPicker';
+import { TextPrefs } from './TextPrefs';
 import './prefs.css';
 
 export function PrefsPage() {
@@ -20,6 +21,11 @@ export function PrefsPage() {
           <h3>계절 테마</h3>
           <p>헤더와 카드 색감이 계절에 맞게 바뀌어요.</p>
           <SeasonPicker />
+        </div>
+        <div className="pcard stitched">
+          <h3>글씨</h3>
+          <p>제목 글꼴과 글씨 크기를 바꾸면 앱 전체에 바로 적용돼요.</p>
+          <TextPrefs />
         </div>
         <RestoreBackup />
         <div className="pcard stitched">

@@ -6,7 +6,7 @@
   background-image: linear-gradient(light-dark(#e6dbe4, #2c2431) 1px, transparent 1px), linear-gradient(90deg, light-dark(#e6dbe4, #2c2431) 1px, transparent 1px);
   background-size: 48px 48px;
 }
-.mapnote { position: absolute; left: 10px; top: 22px; z-index: 500; background: var(--card); color: var(--mute); font-size: 13px; padding: 6px 10px; border-radius: 10px; max-width: calc(100% - 20px); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12); }
+.mapnote { position: absolute; left: 10px; top: 22px; z-index: 500; background: var(--card); color: var(--mute); font-size: calc(13px * var(--fs)); padding: 6px 10px; border-radius: 10px; max-width: calc(100% - 20px); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12); }
 .mapempty { position: absolute; inset: 0; z-index: 400; display: grid; place-items: center; pointer-events: none; color: var(--mute); font-weight: 600; text-align: center; padding: 20px; text-shadow: 0 0 6px var(--card); }
 .pickbar { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 600; background: var(--coral); color: #fff; border-radius: 99px; padding: 4px 6px 4px 16px; display: flex; align-items: center; gap: 8px; font-weight: 700; white-space: nowrap; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25); }
 .pickbar button { background: #fff; color: var(--coral); min-height: 40px; border-radius: 99px; }

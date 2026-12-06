@@ -5,23 +5,36 @@
   -webkit-mask: radial-gradient(circle at 6px 12px, transparent 5px, #000 5.5px) 0 0/12px 12px repeat-x;
   mask: radial-gradient(circle at 6px 12px, transparent 5px, #000 5.5px) 0 0/12px 12px repeat-x;
 }
-.ptop .back { color: #fff; font-size: 26px; text-decoration: none; min-width: 44px; min-height: 44px; display: grid; place-items: center; }
-.ptop h2 { margin: 0; font-size: 24px; }
+.ptop .back { color: #fff; font-size: calc(26px * var(--fs)); text-decoration: none; min-width: 44px; min-height: 44px; display: grid; place-items: center; }
+.ptop h2 { margin: 0; font-size: calc(24px * var(--fs)); }
 .pwrap { max-width: 760px; margin: auto; padding: 28px max(4vw, 16px) 60px; display: grid; gap: 18px; }
 .pcard { background: var(--card); border-radius: 24px; border: 1px solid var(--line); padding: 20px; box-shadow: var(--sh); }
-.pcard h3 { margin: 0 0 4px; font-size: 21px; }
-.pcard > p { margin: 0 0 14px; color: var(--mute); font-size: 14px; }
+.pcard h3 { margin: 0 0 4px; font-size: calc(21px * var(--fs)); }
+.pcard > p { margin: 0 0 14px; color: var(--mute); font-size: calc(14px * var(--fs)); }
 .sgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 128px), 1fr)); gap: 10px; }
 .sopt { display: grid; padding: 0; border-radius: 20px; overflow: hidden; background: var(--card); border: 2px solid var(--line); text-align: center; min-height: 0; position: relative; }
 .sopt .pv { background: var(--band); height: 96px; display: block; position: relative; overflow: hidden; }
 .sopt .pv .hill { height: 30px; }
 .sopt .pv .hill path:last-child { fill: var(--card); }
-.sopt b { padding: 10px 6px 2px; font-size: 16px; }
-.sopt small { padding: 0 6px 10px; color: var(--mute); font-size: 12px; }
+.sopt b { padding: 10px 6px 2px; font-size: calc(16px * var(--fs)); }
+.sopt small { padding: 0 6px 10px; color: var(--mute); font-size: calc(12px * var(--fs)); }
 .sopt.on { border-color: var(--sea); box-shadow: 0 0 0 3px color-mix(in srgb, var(--sea) 30%, transparent); }
-.sopt.on::after { content: '선택됨'; position: absolute; top: 8px; left: 8px; z-index: 3; background: #fff; color: var(--sea); font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 99px; }
+.sopt.on::after { content: '선택됨'; position: absolute; top: 8px; left: 8px; z-index: 3; background: #fff; color: var(--sea); font-size: calc(12px * var(--fs)); font-weight: 700; padding: 2px 8px; border-radius: 99px; }
 .pv.split { background: linear-gradient(90deg, #e47f9f 0 25%, #1aa6c9 25% 50%, #d0832f 50% 75%, #9c6fa6 75%) !important; }
 .trow { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0; }
 .trow span { display: grid; }
-.trow small { color: var(--mute); font-size: 13px; }
-.credits { margin: 8px 0 0; padding-left: 18px; color: var(--mute); font: 500 12px/1.7 'Pretendard Variable', sans-serif; }
+.trow small { color: var(--mute); font-size: calc(13px * var(--fs)); }
+.credits { margin: 8px 0 0; padding-left: 18px; color: var(--mute); font: 500 calc(12px * var(--fs))/1.7 'Pretendard Variable', sans-serif; }
+.tprefs { display: grid; gap: 14px; margin-top: 10px; }
+.seg { display: flex; gap: 6px; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 4px; }
+.seg button { flex: 1; font-size: calc(16px * var(--fs-head)); color: var(--mute); border-radius: 10px; padding: 0 6px; }
+.seg button.on { background: var(--card); color: var(--sea); box-shadow: 0 2px 8px rgba(40, 80, 130, 0.12); }
+.tscale { display: grid; grid-template-columns: 72px 44px 1fr 44px 48px; align-items: center; gap: 6px; }
+.tscale .tl { font-weight: 700; font-size: calc(14px * var(--fs)); }
+.tscale input[type='range'] { width: 100%; accent-color: var(--sea); height: 44px; }
+.tstep { padding: 0; font-size: calc(13px * var(--fs)); font-weight: 800; }
+.tstep.big-a { font-size: calc(16px * var(--fs)); }
+.tv { text-align: right; font-variant-numeric: tabular-nums; color: var(--mute); font-size: calc(13px * var(--fs)); }
+.tpreview { display: grid; gap: 2px; background: var(--bg); border: 1px dashed var(--stitch); border-radius: 14px; padding: 14px 16px; }
+.tpreview b { --fs: var(--fs-head); font-family: var(--font-head); font-weight: 400; font-size: calc(26px * var(--fs)); color: var(--sea); }
+.tpreview span { color: var(--mute); font-size: calc(14px * var(--fs)); }

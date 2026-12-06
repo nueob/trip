@@ -1,5 +1,5 @@
 .empty { background: var(--card); border: 2px dashed var(--line); border-radius: 18px; padding: 34px 20px; text-align: center; color: var(--mute); grid-column: 1 / -1; }
-.empty b { display: block; color: var(--ink); font-size: 20px; margin-bottom: 6px; font-family: 'TimesNewJames', Jua, sans-serif; font-weight: 400; }
+.empty b { --fs: var(--fs-head); display: block; color: var(--ink); font-size: calc(20px * var(--fs)); margin-bottom: 6px; font-family: var(--font-head), sans-serif; font-weight: 400; }
 .empty .btns { justify-content: center; margin-top: 14px; }
 .empty-hearts { display: flex; justify-content: center; align-items: end; gap: 6px; margin-bottom: 10px; }
 .empty-hearts .heart-ico:nth-child(2) { --c: var(--sea); }

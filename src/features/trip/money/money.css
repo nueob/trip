@@ -3,18 +3,18 @@
 .bar i { display: block; height: 100%; background: var(--sea); border-radius: 6px; transition: width 0.3s; }
 .bar.over i { background: var(--coral); }
 .overtxt { color: var(--coral); }
-.kv { display: flex; justify-content: space-between; font-size: 14px; color: var(--mute); gap: 8px; flex-wrap: wrap; }
+.kv { display: flex; justify-content: space-between; font-size: calc(14px * var(--fs)); color: var(--mute); gap: 8px; flex-wrap: wrap; }
 .rows { display: grid; gap: 8px; margin-top: 8px; }
-.rw { display: grid; grid-template-columns: 5.5em minmax(0, 1fr) auto; gap: 10px; align-items: center; font-size: 14px; }
+.rw { display: grid; grid-template-columns: 5.5em minmax(0, 1fr) auto; gap: 10px; align-items: center; font-size: calc(14px * var(--fs)); }
 .rw .t { height: 10px; border-radius: 5px; background: var(--sea2); }
 .rw .t i { display: block; height: 100%; border-radius: 5px; background: var(--c, var(--sea)); }
 .rw .v { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
-.gdate { font-size: 14px; font-weight: 700; color: var(--mute); margin: 16px 0 6px; }
+.gdate { font-size: calc(14px * var(--fs)); font-weight: 700; color: var(--mute); margin: 16px 0 6px; }
 .exp { display: flex; align-items: center; gap: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; margin-bottom: 6px; width: 100%; text-align: left; min-height: 56px; box-shadow: var(--sh); }
-.exp .tag { flex: none; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 8px; background: var(--sea2); }
+.exp .tag { flex: none; font-size: calc(12px * var(--fs)); font-weight: 700; padding: 3px 8px; border-radius: 8px; background: var(--sea2); }
 .exp .nm { flex: 1; display: grid; }
-.exp .nm small { color: var(--mute); font-size: 12px; }
+.exp .nm small { color: var(--mute); font-size: calc(12px * var(--fs)); }
 .exp .price { margin-top: 0; }
-.exp .price small { display: block; font-weight: 500; color: var(--mute); font-size: 12px; text-align: right; }
+.exp .price small { display: block; font-weight: 500; color: var(--mute); font-size: calc(12px * var(--fs)); text-align: right; }
 .fab { position: fixed; right: max(4vw, 16px); bottom: calc(22px + env(safe-area-inset-bottom)); z-index: 30; background: var(--coral); color: #fff; font-weight: 800; border-radius: 99px; padding: 0 20px; min-height: 52px; box-shadow: 0 8px 22px color-mix(in srgb, var(--coral) 45%, transparent); }
 @media (min-width: 900px) { .fab { left: calc(460px - 160px); right: auto; } }

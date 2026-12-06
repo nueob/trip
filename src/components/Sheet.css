@@ -3,10 +3,10 @@
 @media (min-width: 640px) { .sheet { align-items: center; } .sheet .box { border-radius: 22px; } }
 @keyframes fade { from { opacity: 0; } }
 @keyframes up { from { transform: translateY(24px); } }
-.box h3 { margin: 0 0 12px; font-size: 22px; }
+.box h3 { margin: 0 0 12px; font-size: calc(22px * var(--fs)); }
 .box form, .form { display: grid; gap: 12px; }
-.form label { display: grid; gap: 4px; font-size: 14px; font-weight: 600; color: var(--mute); }
-.form input, .form select, .form textarea { font-size: 16px; border: 1px solid var(--line); background: var(--bg); border-radius: 12px; padding: 10px 12px; min-height: 46px; width: 100%; color: var(--ink); }
+.form label { display: grid; gap: 4px; font-size: calc(14px * var(--fs)); font-weight: 600; color: var(--mute); }
+.form input, .form select, .form textarea { font-size: calc(16px * var(--fs)); border: 1px solid var(--line); background: var(--bg); border-radius: 12px; padding: 10px 12px; min-height: 46px; width: 100%; color: var(--ink); }
 .form textarea { min-height: 90px; resize: vertical; }
 .form .row2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
 .form .chk { display: flex; align-items: center; gap: 8px; color: var(--ink); min-height: 44px; }
