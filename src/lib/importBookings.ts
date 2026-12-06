@@ -1,4 +1,4 @@
-import { normFlight, normPlace, normShop, normStay, normTicket } from '../data/normalize';
+import { SHOP_MAX_PHOTOS, normFlight, normPlace, normShop, normStay, normTicket } from '../data/normalize';
 import type { Flight, Place, ShopItem, Stay, Ticket, Trip } from '../types';
 import { diffDays } from './date';
 import { linkExp } from './bookings';
@@ -116,7 +116,9 @@ export function mergePack(t: Trip, p: BookingPack): { added: number; updated: nu
     const j = t.shopping.findIndex((x) => x.name === it.name);
     if (j >= 0) {
       it.id = t.shopping[j].id;
-      it.photos = t.shopping[j].photos;
+      // 원래 사진은 두고, 붙여넣은 사진 중 없는 것만 뒤에 붙인다
+      const old = t.shopping[j].photos;
+      it.photos = [...old, ...it.photos.filter((u) => !old.includes(u))].slice(0, SHOP_MAX_PHOTOS);
       it.done = t.shopping[j].done;
       t.shopping[j] = it;
       updated++;

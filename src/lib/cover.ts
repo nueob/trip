@@ -39,7 +39,7 @@ export async function shrinkPhoto(file: File, size = 480): Promise<string> {
 }
 
 /** 사진을 자르지 않고 긴 변 max px 이하 JPEG data URL로 줄인다 (쇼핑 사진용) */
-export async function fitPhoto(file: File, max = 900): Promise<string> {
+export async function fitPhoto(file: Blob, max = 900): Promise<string> {
   if (!file.type.startsWith('image/')) throw new Error('사진 파일만 올릴 수 있어요');
   const bm = await createImageBitmap(file);
   const k = Math.min(1, max / Math.max(bm.width, bm.height));
@@ -51,4 +51,19 @@ export async function fitPhoto(file: File, max = 900): Promise<string> {
   g.drawImage(bm, 0, 0, c.width, c.height);
   bm.close();
   return c.toDataURL('image/jpeg', 0.8);
+}
+
+/** 인터넷 사진 주소를 받아 앱 안에 저장(data URL)한다. 사이트가 막으면 주소 그대로 둔다 */
+export async function keepPhoto(url: string): Promise<string> {
+  if (!url.startsWith('https://')) return url;
+  try {
+    const ctl = new AbortController();
+    const tm = setTimeout(() => ctl.abort(), 8000);
+    const r = await fetch(url, { mode: 'cors', signal: ctl.signal });
+    clearTimeout(tm);
+    if (!r.ok) return url;
+    return await fitPhoto(await r.blob(), 700);
+  } catch {
+    return url;
+  }
 }

@@ -130,7 +130,7 @@ export function normShop(raw: Partial<ShopItem> | null): ShopItem {
     cur: str(x.cur) || 'KRW',
     qty: Math.max(1, Math.floor(+(x.qty as number) || 1)),
     memo: str(x.memo),
-    photos: arr<unknown>(x.photos).filter((u): u is string => typeof u === 'string' && u.startsWith('data:image/')).slice(0, SHOP_MAX_PHOTOS),
+    photos: arr<unknown>(x.photos).filter((u): u is string => typeof u === 'string' && (u.startsWith('data:image/') || /^https:\/\/\S+$/.test(u))).slice(0, SHOP_MAX_PHOTOS),
     done: !!x.done,
     ...(x.cash ? { cash: true } : {}),
   };
