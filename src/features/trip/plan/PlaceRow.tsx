@@ -18,6 +18,12 @@ export function PlaceRowView({ p, no }: { p: Place; no: number }) {
           {CATS[p.cat] || '기타'}
           {p.ref && <span className="reftag">예약</span>}
           {p.cash && <span className="reftag cashtag">💵 현금 필요</span>}
+          {p.rating ? (
+            <span className="rate">
+              {' · '}★ {p.rating.toFixed(1)}
+              {p.ratingN ? ` (${p.ratingN.toLocaleString()})` : ''}
+            </span>
+          ) : null}
           {!hasLL(p) && (
             <>
               {' · '}

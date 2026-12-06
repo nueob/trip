@@ -16,6 +16,9 @@ export interface Place {
   lng: number | null;
   /** 현금이 필요한 곳 (뱃지 표시) */
   cash?: boolean;
+  /** 구글 별점(1~5)과 리뷰 수 */
+  rating?: number;
+  ratingN?: number;
   /** 예약(숙소·기차·입장권·식당)에서 자동으로 넣은 장소면 그 예약 id (기차 도착은 id:to, 체크아웃은 id:out) */
   ref?: string;
 }

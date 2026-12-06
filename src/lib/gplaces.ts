@@ -11,7 +11,16 @@ type PlacesLib = {
       fields: string[];
       language?: string;
       maxResultCount?: number;
-    }): Promise<{ places: { displayName?: string | null; formattedAddress?: string | null; location?: { lat(): number; lng(): number } | null }[] }>;
+      locationBias?: { center: { lat: number; lng: number }; radius: number };
+    }): Promise<{
+      places: {
+        displayName?: string | null;
+        formattedAddress?: string | null;
+        location?: { lat(): number; lng(): number } | null;
+        rating?: number | null;
+        userRatingCount?: number | null;
+      }[];
+    }>;
   };
 };
 
@@ -53,7 +62,7 @@ export async function googleSearch(q: string, city?: string): Promise<GeoHit[] |
   const run = async (textQuery: string) => {
     const { places } = await L.Place.searchByText({
       textQuery,
-      fields: ['displayName', 'formattedAddress', 'location'],
+      fields: ['displayName', 'formattedAddress', 'location', 'rating', 'userRatingCount'],
       language: 'ko',
       maxResultCount: 5,
     });
@@ -64,6 +73,7 @@ export async function googleSearch(q: string, city?: string): Promise<GeoHit[] |
         lng: p.location!.lng(),
         name: p.displayName || textQuery,
         addr: p.formattedAddress || '',
+        ...(p.rating ? { rating: p.rating, ratingN: p.userRatingCount || 0 } : {}),
       }));
   };
   try {
@@ -72,6 +82,31 @@ export async function googleSearch(q: string, city?: string): Promise<GeoHit[] |
     let hits = c && !q.includes(c) ? await run(`${c} ${q}`) : [];
     if (!hits.length) hits = await run(q);
     return hits;
+  } catch {
+    return null;
+  }
+}
+
+/** 이름(+위치 근처)으로 구글 별점을 찾는다. 위치가 있으면 1km 안의 결과만 믿는다 */
+export async function googleRating(name: string, ll?: { lat: number; lng: number } | null): Promise<{ rating: number; ratingN: number } | null> {
+  const L = await loadPlaces();
+  if (!L || !name.trim()) return null;
+  try {
+    const { places } = await L.Place.searchByText({
+      textQuery: name,
+      fields: ['location', 'rating', 'userRatingCount'],
+      language: 'ko',
+      maxResultCount: 1,
+      ...(ll ? { locationBias: { center: ll, radius: 800 } } : {}),
+    });
+    const p = places[0];
+    if (!p || !p.rating) return null;
+    if (ll && p.location) {
+      const dy = (p.location.lat() - ll.lat) * 111;
+      const dx = (p.location.lng() - ll.lng) * 111 * Math.cos((ll.lat * Math.PI) / 180);
+      if (Math.hypot(dx, dy) > 1) return null;
+    }
+    return { rating: p.rating, ratingN: p.userRatingCount || 0 };
   } catch {
     return null;
   }

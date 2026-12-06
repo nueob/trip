@@ -97,6 +97,7 @@ export function LocationField({
   function pick(h: GeoHit) {
     const ll = { lat: +h.lat.toFixed(6), lng: +h.lng.toFixed(6) };
     patch(ll);
+    if (!suffix && h.rating) patchRaw({ rating: h.rating, ratingN: h.ratingN || 0 });
     setText(llStr(ll));
     setHits([]);
     setMsg(`${h.name}${h.addr ? ' (' + h.addr + ')' : ''} 위치로 넣었어요. 지도에서 맞는지 확인해 주세요.`);
@@ -134,7 +135,10 @@ export function LocationField({
           {hits.map((h, i) => (
             <li key={i}>
               <button type="button" onClick={() => pick(h)}>
-                <b>{h.name}</b>
+                <b>
+                  {h.name}
+                  {h.rating ? <span className="rate"> ★ {h.rating.toFixed(1)}</span> : null}
+                </b>
                 {h.addr && <small>{h.addr}</small>}
               </button>
             </li>

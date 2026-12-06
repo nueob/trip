@@ -1,7 +1,6 @@
 import { Link } from 'react-router';
 import { Cover } from '../../components/Cover';
 import { dday, fmtD } from '../../lib/date';
-import { placeCount } from '../../lib/plan';
 import { useUi } from '../../store/uiStore';
 import type { Trip } from '../../types';
 
@@ -35,6 +34,7 @@ export function NextTrip({ trip }: { trip?: Trip }) {
       </button>
     );
   const dd = dday(trip);
+  const name = trip.city || trip.title || '여행';
   return (
     <Link className="pass" to={'/trip/' + trip.id}>
       <span className="pmain">
@@ -43,9 +43,16 @@ export function NextTrip({ trip }: { trip?: Trip }) {
         <span className="prow">
           <Cover trip={trip} className="pcover" />
           <span>
-            <b className="pcity">{trip.city || trip.title || '여행'}</b>
+            <b className={'pcity' + (name.length > 9 ? ' long' : '')}>
+              {/* 도시 이름 중간에서 줄이 바뀌지 않게: '-'·'·'·',' 뒤에서만 줄바꿈 */}
+              {name.split(/(?<=[-–~·,/])/).map((w, i) => (
+                <span key={i} className="nobr">
+                  {w}
+                </span>
+              ))}
+            </b>
             <span className="psub">
-              {trip.start ? `${fmtD(trip.start)} – ${fmtD(trip.end || trip.start)}` : '날짜 미정'} · {trip.days.length}일 · 장소 {placeCount(trip)}곳
+              {trip.start ? `${fmtD(trip.start)} – ${fmtD(trip.end || trip.start)}` : '날짜 미정'}
             </span>
           </span>
         </span>

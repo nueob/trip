@@ -38,6 +38,7 @@ export function normPlace(p: Partial<Place>): Place {
     lng: nn(p.lng),
     ...(p.ref ? { ref: str(p.ref) } : {}),
     ...(p.cash ? { cash: true } : {}),
+    ...(+(p.rating as number) > 0 ? { rating: +(p.rating as number), ratingN: Math.max(0, Math.floor(+(p.ratingN as number) || 0)) } : {}),
   };
 }
 

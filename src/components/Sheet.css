@@ -27,3 +27,4 @@
 .sheet { overflow: hidden; overscroll-behavior: contain; }
 .sheet .box { overflow-x: hidden; overscroll-behavior: contain; touch-action: pan-y; }
 .sheet .box > * { max-width: 100%; }
+.geohits .rate { color: #c98a00; font-weight: 700; }

@@ -134,6 +134,8 @@ export async function geocodeMany(
 export interface GeoHit extends LatLng {
   name: string;
   addr: string;
+  rating?: number;
+  ratingN?: number;
 }
 
 async function fetchList(q: string, box?: Box): Promise<GeoHit[]> {

@@ -84,3 +84,7 @@
 .tcard.big .city { font-size: calc(32px * var(--fs)); }
 
 .home-foot { display: flex; justify-content: center; margin-top: 8px; }
+.pcity { word-break: keep-all; }
+.pcity .nobr { white-space: nowrap; }
+.pcity.long { font-size: calc(23px * var(--fs)); }
+.prow > span:last-child { min-width: 0; }
